@@ -7,9 +7,9 @@
 - Konvertiert auf 1920 px Breite, WebP 80 %: `node scripts/towebp.cjs <id…>` (liest `/tmp/gen/<id>.png`).
 
 ## Stimme (`public/audio/voice-*.mp3`)
-- ElevenLabs, `eleven_multilingual_v2`, Stimme „Klaus Santa – Supreme Storyteller“ (Voice Library, Deutsch).
+- ElevenLabs, `eleven_multilingual_v2`, Stimme „Nicholas – Gentle Santa Claus“ (Voice Library, Deutsch, ID CP1kYQLB8eBoe8TavZvQ).
 - Text = `story` der jeweiligen Station in `src/content/content.ts`. Bei Textänderungen neu erzeugen.
-- Alternative zum Probehören: „Nicholas – Gentle Santa Claus“ (ruhiger).
+- Vorher getestet: „Klaus Santa – Supreme Storyteller“ (fröhlicher), Mario fand Nicholas besser.
 
 ## Soundeffekte (`public/audio/sfx-*.mp3`)
 - ElevenLabs Sound Effects, 1–4,5 s, Namen siehe `src/ui/sound.ts`.

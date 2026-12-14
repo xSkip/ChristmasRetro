@@ -23,4 +23,4 @@ Stand: 14.12.2026, Version auf https://xskip.github.io/ChristmasRetro/
 - [ ] Ton über Raumlautsprecher: Lautstärke von Stimme und Effekten, ggf. 🔇 in der Konsole.
 - [ ] Lesbarkeit am echten Beamer aus der letzten Reihe.
 - [ ] Probelauf mit „Probelauf“-Häkchen (zählt nicht im Ranking), danach im Admin-Bereich löschen.
-- [ ] Stimme gefällt? Alternative Stimme liegt bereit (siehe `06-assets.md`).
+- [x] Stimme: Nicholas gewählt.
