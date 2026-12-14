@@ -111,7 +111,7 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | FA-62 | **Hinweis kaufen:** max. 2 Hinweise, je −30 🎁. Der gekaufte Hinweis erscheint am Beamer. | M | Kosten werden vor dem Kauf am Beamer angezeigt. |
 | FA-63 | **Gelöst** oder **Aufgeben/Zeit abgelaufen** → Auflösung mit Animation am Beamer | M | – |
 | FA-64 | Restzeit-Bonus: 10 🎁 pro volle verbleibende Minute, nur wenn gelöst. Wird beim Lösen von Rätsel 1 **eingefroren**. | M | Gelöst bei 3:40 Restzeit → 30 🎁 |
-| FA-65 | **Bonusrätsel** „Die doppelte Werkstatt“: wird angeboten, wenn Rätsel 1 mit **≥ 2 Min. Restzeit** gelöst wurde. Läuft nur in der verbleibenden Zeit (die Station wird nicht länger). Keine Hinweise. Gelöst = +50 🎁, nicht gelöst = 0. | M | Bei 1:59 Restzeit kein Bonusrätsel. Restzeit-Bonus bleibt unverändert. |
+| FA-65 | **Bonusrätsel** „Die doppelte Werkstatt“: wird angeboten, wenn Rätsel 1 mit **≥ 2 Min. Restzeit** (im Admin-Bereich einstellbar) gelöst wurde. Läuft nur in der verbleibenden Zeit (die Station wird nicht länger). Keine Hinweise. Gelöst = +50 🎁, nicht gelöst = 0. | M | Bei 1:59 Restzeit kein Bonusrätsel. Restzeit-Bonus bleibt unverändert. |
 
 ### 4.8 Station „Überraschungskarte“
 
