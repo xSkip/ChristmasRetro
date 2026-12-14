@@ -162,3 +162,13 @@ Die Website zeigt eine Gesamtuhr mit Soll/Ist, damit du jederzeit siehst, ob du 
 | – | Offen | Mario prüft noch den Wunschzettel (Abschnitt 3) und die Beispielrätsel (Abschnitt 2). |
 
 Hinweis: Wenn sich das Spiel herumspricht, kann sich auch die Rätsellösung herumsprechen. Vorschlag: Am Ende jeder Retro legt das Team ein augenzwinkerndes **„Nordpol-Schweigegelübde“** ab. Das ist ein kleines Ritual, kostet nichts und schützt die Fairness.
+
+---
+
+## 9. Entscheidungen (Runde 4)
+
+| # | Thema | Entscheidung |
+|---|---|---|
+| E21 | Mission 3 | „Wunschzettel an Santa“ wie in Abschnitt 3 beschrieben **freigegeben** |
+| E22 | Rätsel | **„Die Nachtschicht“** für alle Teams |
+| E23 | Bonusrätsel | Ist ein Team schnell fertig, folgt **„Die doppelte Werkstatt“** als Bonusrätsel in der verbleibenden Zeit. |

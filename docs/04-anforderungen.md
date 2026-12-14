@@ -110,7 +110,8 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | FA-61 | Beamer zeigt Rätseltext und Timer (6 Min.). Konsole zeigt Lösung und Hinweise. | M | Siehe FA-03 |
 | FA-62 | **Hinweis kaufen:** max. 2 Hinweise, je −30 🎁. Der gekaufte Hinweis erscheint am Beamer. | M | Kosten werden vor dem Kauf am Beamer angezeigt. |
 | FA-63 | **Gelöst** oder **Aufgeben/Zeit abgelaufen** → Auflösung mit Animation am Beamer | M | – |
-| FA-64 | Restzeit-Bonus: 10 🎁 pro volle verbleibende Minute, nur wenn gelöst | M | Gelöst bei 3:40 Restzeit → 30 🎁 |
+| FA-64 | Restzeit-Bonus: 10 🎁 pro volle verbleibende Minute, nur wenn gelöst. Wird beim Lösen von Rätsel 1 **eingefroren**. | M | Gelöst bei 3:40 Restzeit → 30 🎁 |
+| FA-65 | **Bonusrätsel** „Die doppelte Werkstatt“: wird angeboten, wenn Rätsel 1 mit **≥ 2 Min. Restzeit** gelöst wurde. Läuft nur in der verbleibenden Zeit (die Station wird nicht länger). Keine Hinweise. Gelöst = +50 🎁, nicht gelöst = 0. | M | Bei 1:59 Restzeit kein Bonusrätsel. Restzeit-Bonus bleibt unverändert. |
 
 ### 4.8 Station „Überraschungskarte“
 
@@ -184,6 +185,7 @@ Einheit 🎁. Werte sind in der Konfiguration änderbar (FA-35). ⏳ = schmelzen
 | **Nordpol-Krimi** | Rätsel gelöst | 100 |
 | | Jede Person hat mindestens eine Frage gestellt | 50 |
 | | Restzeit-Bonus (10/Min., max. 6 Min.) | ≤ 60 |
+| | Bonusrätsel gelöst (nur bei ≥ 2 Min. Restzeit) | 50 |
 | | Hinweis gekauft (je, max. 2) | −30 |
 | **M1 Geschenkfabrik** | Jede Person hat mindestens ein Post-it geschrieben | 50 |
 | | Alle drei Kategorien haben Einträge | 30 |
@@ -217,7 +219,7 @@ Einheit 🎁. Werte sind in der Konfiguration änderbar (FA-35). ⏳ = schmelzen
 | **Finale** | Jede Person hat am Check-out teilgenommen | 50 |
 | | Serienbonus „Rentier-Formation“: alle ⏳ vollständig erhalten | 100 |
 
-**Maximum:** 1.870 🎁 (davon Mission 5 mit Power-up: 480 = 26 %).
+**Maximum:** 1.920 🎁 (davon Mission 5 mit Power-up: 480 = 25 %).
 
 ### Rescue Meter
 
@@ -252,8 +254,8 @@ Ergibt sich aus dem ersten zutreffenden Abzeichen in folgender Reihenfolge: ⭐ 
 | ID | Inhalt | Quelle | Status |
 |---|---|---|---|
 | IN-01 | Missionstexte, Fragen, Arbeitsschritte | `00-idee-original.md` + `01b` | vorhanden |
-| IN-02 | Mission 3 „Wunschzettel“ | `01b`, Abschnitt 3 | **Review durch Mario offen** |
-| IN-03 | Nordpol-Krimi: ein Rätsel mit 2 Hinweisen und Lösung | `01b`, Abschnitt 2 | **Auswahl durch Mario offen** (Vorschlag: „Die Nachtschicht“) |
+| IN-02 | Mission 3 „Wunschzettel“ | `01b`, Abschnitt 3 | freigegeben |
+| IN-03 | Nordpol-Krimi: „Die Nachtschicht“ + Bonusrätsel „Die doppelte Werkstatt“ | `01b`, Abschnitt 2 | freigegeben |
 | IN-04 | 4 Überraschungskarten | Original | vorhanden |
 | IN-05 | 12 Geschenke für die Galerie | neu | zu erstellen |
 | IN-06 | Moderationstexte für die Konsole | Schritt 5 (Moderationsplan) | zu erstellen |
@@ -316,8 +318,8 @@ Voraussetzung für AS-06 bis AS-08: eigener ElevenLabs-API-Key (Text to Speech, 
 
 | # | Punkt | Wer |
 |---|---|---|
-| OP-1 | Review Mission 3 „Wunschzettel“ (IN-02) | Mario |
-| OP-2 | Auswahl des Rätsels (IN-03) | Mario |
+| ~~OP-1~~ | ~~Review Mission 3~~ → freigegeben | erledigt |
+| ~~OP-2~~ | ~~Rätselauswahl~~ → Nachtschicht + Bonusrätsel | erledigt |
 | ~~OP-3~~ | ~~ElevenLabs-API-Key~~ → allgemeiner Server-Key vorhanden | erledigt |
 | ~~OP-4~~ | ~~**Firmenlaptop:**~~ → läuft auf dem Firmenlaptop, github.io erreichbar. Alt: Welcher Browser? Ist `xskip.github.io` erreichbar, oder blockt die Firmen-IT? (Sonst: lokale Kopie als Fallback einplanen) | Mario |
 | ~~OP-5~~ | ~~Illustrationsstil~~ → **Bilderbuch** (2026-12-14) | erledigt |

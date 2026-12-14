@@ -9,7 +9,6 @@
 | **Grundlagen** | [`01b-verfeinerung.md`](01b-verfeinerung.md), [`04-anforderungen.md`](04-anforderungen.md) |
 
 > Die Zeiten und Keystones hier sind die Vorlage für die Konfiguration der Website. Ändert sich etwas, wird es hier **und** in der Konfiguration angepasst.
-> Noch offen: Mission 3 (OP-1) und die Rätselauswahl (OP-2). Hier steht jeweils der aktuelle Vorschlag.
 
 ---
 
@@ -133,13 +132,19 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 **Moderationstext:**
 > „Bevor wir in die Werkstatt gehen, ein Fall für die Nordpol-Detektive. Ich lese euch eine rätselhafte Situation vor. Ihr dürft mir Fragen stellen, die ich nur mit Ja, Nein oder ‚unwichtig‘ beantworte. Wichtig: **Jede Person stellt mindestens eine Frage.** Wenn ihr feststeckt, könnt ihr einen Hinweis kaufen, das kostet aber Geschenke.“
 
-**Rätsel (Vorschlag, OP-2 offen): „Die Nachtschicht“**
+**Rätsel: „Die Nachtschicht“**
 > Elf Pepe hat in einer Nacht 500 Geschenke fertig verpackt. Am nächsten Morgen musste er alle wieder auspacken.
 
 - Hinweis 1: An der Verpackung war nichts falsch.
 - Hinweis 2: Am nächsten Morgen wäre noch ein Schritt gekommen.
 - **Lösung (nur Konsole):** Er hatte die Spielsachen verpackt, bevor die Qualitätsprüfung sie getestet hatte, und in keinem waren Batterien.
 - **Gilt als gelöst**, wenn das Team sinngemäß „Es fehlte ein Test/Prüfschritt vor dem Verpacken“ nennt. Die Batterien müssen nicht erraten werden.
+- **Bonusrätsel „Die doppelte Werkstatt“** (nur wenn mit **≥ 2 Min. Restzeit** gelöst; die Konsole bietet es automatisch an):
+  > In diesem Jahr arbeiteten doppelt so viele Elfen in der Werkstatt wie im Vorjahr. Trotzdem wurden weniger Geschenke fertig.
+  - Keine Hinweise, läuft nur in der Restzeit. Der Restzeit-Bonus von Rätsel 1 bleibt erhalten.
+  - **Lösung (nur Konsole):** Die neuen Elfen kamen erst im Dezember. Die erfahrenen Elfen waren den ganzen Monat damit beschäftigt, sie einzuarbeiten.
+  - **Gilt als gelöst**, wenn das Team sinngemäß „Die Erfahrenen mussten die Neuen einarbeiten“ nennt.
+  - Ansage: „Ihr wart so schnell, Santa hat noch einen Fall für euch. Ohne Hinweise, nur mit eurer Restzeit. Lösung bringt 50 Bonus-Geschenke.“
 - **Überleitung:** „Fertig ist eben nicht gleich fertig. Wie war das eigentlich bei euch im letzten Sprint? Genau das schauen wir uns jetzt in der Geschenkfabrik an.“
 
 **Keystones:**
@@ -148,7 +153,8 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 |---|---:|---|
 | Rätsel gelöst | 100 | Kernidee innerhalb der 6 Min. genannt |
 | Jede Person hat mindestens eine Frage gestellt | 50 | Du achtest mit (Strichliste im Kopf oder auf Zettel). |
-| Restzeit-Bonus | ≤ 60 | Automatisch (10 pro volle Minute) |
+| Restzeit-Bonus | ≤ 60 | Automatisch (10 pro volle Minute, eingefroren beim Lösen von Rätsel 1) |
+| Bonusrätsel gelöst | 50 | Nur bei ≥ 2 Min. Restzeit angeboten |
 | Hinweis gekauft | −30 je | Automatisch |
 
 **Stolpersteine:**
@@ -225,7 +231,7 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 
 ---
 
-### 📜 0:38 Mission 3: Der Wunschzettel an Santa (12 Min.) *(Entwurf, OP-1)*
+### 📜 0:38 Mission 3: Der Wunschzettel an Santa (12 Min.)
 
 **Ziel:** Verbesserungsideen aus allem sammeln und auf drei priorisieren.
 
