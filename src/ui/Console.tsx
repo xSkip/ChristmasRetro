@@ -27,6 +27,7 @@ function soundFor(action: Action, prev: AppState, next: AppState): Sfx | null {
     case 'TOGGLE_KEYSTONE':
       return n.keystones[action.stationId]?.[action.keystoneId] ? 'ding' : null;
     case 'NEXT':
+      if (p && p.rankingRevealAt === null && n.rankingRevealAt !== null) return 'drumroll';
       if (n.phase === 'reward' && p?.phase !== 'reward') return 'fanfare';
       if (n.phase === 'check' && p?.phase !== 'check') return 'reveal';
       if (currentStation(n).kind === 'finale' && p && currentStation(p).kind !== 'finale') return 'applause';

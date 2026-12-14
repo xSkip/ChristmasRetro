@@ -227,6 +227,9 @@ function reduceRun(run: RunState, action: Action, settings: Settings, now: numbe
     case 'SET_ELVES':
       return { ...run, elves: action.elves, santa: { assignment: null, given: [] } };
     case 'NEXT': {
+      // On the ranking step, the first "next" reveals the ranking instead of skipping it.
+      if (isFinale(run) && run.stepIndex === rankingStepIndex() && run.rankingRevealAt === null)
+        return { ...run, rankingRevealAt: now, finishedAt: run.finishedAt ?? now };
       const r = next(run, settings, now);
       if (isFinale(r) && r.stepIndex >= rankingStepIndex() && r.finishedAt === null) return { ...r, finishedAt: now };
       return r;

@@ -222,6 +222,18 @@ describe('finale, history and ranking data', () => {
     expect(g.run.rankingRevealAt).toBe(g.now);
   });
 
+  it('"next" on the ranking step reveals the ranking before moving on', () => {
+    const g = new Game().newRun().do({ type: 'START' }).goTo('finale', 'work');
+    g.do({ type: 'NEXT' }, { type: 'NEXT' }, { type: 'NEXT' }); // checkout, summary, ranking
+    const step = g.run.stepIndex;
+    expect(g.run.rankingRevealAt).toBeNull();
+    g.do({ type: 'NEXT' });
+    expect(g.run.rankingRevealAt).toBe(g.now);
+    expect(g.run.stepIndex).toBe(step);
+    g.do({ type: 'NEXT' });
+    expect(g.run.stepIndex).toBe(step + 1);
+  });
+
   it('keeps the history entry in sync with later corrections and undo', () => {
     const g = new Game().newRun().do({ type: 'START' }).goTo('finale', 'work');
     g.do({ type: 'NEXT' }, { type: 'NEXT' }, { type: 'NEXT' });
