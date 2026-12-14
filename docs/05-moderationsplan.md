@@ -235,12 +235,11 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 **Ziel:** Verbesserungsideen aus allem sammeln und auf drei priorisieren.
 
 **Ablauf:**
-1. **Rückblick:** Auf Engpass (M1) und Satz (M2) zeigen. „Was davon wollen wir ändern?“ **(2 Min.)**
-2. **Impuls Fokus:** „Was hat uns diesen Sprint vom Fokus abgebracht?“ Nur ein Anstoß, keine Diskussion. **(1 Min.)**
-3. **Wünsche schreiben:** 1–3 pro Person, Format „Ich wünsche mir, dass wir …“. **(3 Min.)**
-4. Vorlesen, Doppelte zusammenlegen. **(3 Min.)**
-5. **Schlitten beladen:** Dot-Voting mit 3 Punkten pro Person, Top 3 markieren. **(2 Min.)**
-6. Missions-Check. **(1 Min.)**
+1. **Rückblick & Impuls:** Engpass (M1) und Satz zur Zusammenarbeit (M2) von der Wand vorlesen: „Was davon soll sich ändern?“ Dann der Anstoß: „Was hat uns in diesem Sprint vom Fokus abgebracht?“ Nur erinnern, keine Diskussion. **(2 Min.)**
+2. **Wünsche schreiben:** 1–3 pro Person, Format „Ich wünsche mir, dass wir …“. **(4 Min.)**
+3. Vorlesen, Doppelte zusammenlegen. **(3 Min.)**
+4. **Schlitten beladen:** Dot-Voting mit 3 Punkten pro Person, Top 3 markieren. **(2 Min.)**
+5. Missions-Check. **(1 Min.)**
 
 **Moderationstext:**
 > „Santa hat dieses Jahr eine Bitte: ‚Ich ändere ständig die Prioritäten, weil ich nicht weiß, was euch wirklich hilft. Schreibt mir einen Wunschzettel. Aber Achtung: Mein Schlitten hat nur Platz für **drei** Wünsche!‘
@@ -265,13 +264,15 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 
 ### 🃏 0:50 Überraschungskarte (2 Min.)
 
-**Ablauf:** Karte in der Konsole ziehen, dreht sich am Beamer um. 60 Sek. für eine gemeinsame Antwort.
+**Ablauf:** Karte in der Konsole ziehen, dreht sich am Beamer um. Auf der Karte steht immer auch die Aufgabe: „Einigt euch in 60 Sekunden auf EINE Antwort: Wie macht ihr das im echten Sprint?“
 
 **Karten:**
-- 🎅 „Santa ändert die Prioritäten! Wie geht ihr damit um?“
-- 🧝 „Ein Elf fällt aus! Wie organisiert ihr euch?“
-- 🎁 „Eine Lieferung ist blockiert! Wie helft ihr gemeinsam?“
-- 🦌 „Rudolph hat eine bessere Idee! Wie entscheidet ihr?“
+- 🎅 „Santa ändert mitten im Sprint die Prioritäten! Wie geht ihr damit um?“
+- 🧝 „Ein Elf fällt kurzfristig eine Woche aus! Wie verteilt ihr seine Arbeit?“
+- 🎁 „Eure Arbeit hängt bei einem anderen Team fest! Was tut ihr als Erstes?“
+- 🦌 „Rudolph hat mitten im Sprint eine bessere Idee als euer Plan! Wie entscheidet ihr, ob ihr umschwenkt?“
+
+Beispielantworten (Rudolph): „Kurz im Daily vorstellen, PO entscheidet“ · „Klein → ausprobieren, groß → ins Refinement“.
 
 | Keystone | 🎁 | Bewertungsregel |
 |---|---:|---|

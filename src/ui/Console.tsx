@@ -4,7 +4,7 @@ import { elapsed, formatMs } from '../game/clock';
 import { randomElfName } from '../game/names';
 import { drawSecretSanta, handoverOrder } from '../game/santa';
 import { DELAY_WARNING_MS, scheduleStatus, shorteningSuggestion } from '../game/schedule';
-import { powerUpActive, rescueMeter, scoreRun, timeboxBonus } from '../game/scoring';
+import { powerUpActive, rescueMeter, scoreRun, timeboxBonus, timeboxRemainingMs } from '../game/scoring';
 import { bonusRiddleAvailable, currentStation, type Action } from '../game/state';
 import type { AppState, RunState } from '../game/types';
 import { Admin } from './Admin';
@@ -123,6 +123,24 @@ function useTimerSounds(run: RunState | null, state: AppState, now: number) {
     const tb = st.keystones.find((k) => k.kind === 'timebox');
     if (tb && timeboxBonus(run, st, state.settings, now) < tb.points) fire(`melt-${st.id}`, 'melt');
   }, [now, run, state.settings]);
+}
+
+function MissionTime({ state, run, now }: { state: AppState; run: RunState; now: number }) {
+  const st = currentStation(run);
+  const clock = run.stationClocks[st.id];
+  const tb = st.keystones.find((k) => k.kind === 'timebox');
+  if (!tb) return <small>Station: {formatMs(clock ? elapsed(clock, now) : 0)}</small>;
+  const left = timeboxRemainingMs(run, st, now);
+  const bonus = timeboxBonus(run, st, state.settings, now);
+  return left > 0 ? (
+    <span class="mission-time" data-testid="mission-time">
+      ☀️ Mission: noch <strong>{formatMs(left)}</strong> bis Schmelzbeginn
+    </span>
+  ) : (
+    <span class="mission-time melting" data-testid="mission-time">
+      ⛄ schmilzt seit <strong>{formatMs(-left)}</strong> · Zeitbonus {bonus}/{tb.points}
+    </span>
+  );
 }
 
 function useKeyboard(state: AppState, dispatch: (a: Action) => void) {
@@ -251,7 +269,7 @@ function RunConsole({ state, run, dispatch, now, voice }: { state: AppState; run
                 {running ? '⏸ Pause' : '▶ Start'}
               </button>
               <button onClick={() => dispatch({ type: 'RESET_STEP_TIMER' })}>↺ Schritt neu</button>
-              <small>Station: {formatMs(clock ? elapsed(clock, now) : 0)}</small>
+              <MissionTime state={state} run={run} now={now} />
             </div>
           )}
           <button class="big primary" onClick={() => dispatch({ type: 'NEXT' })} data-testid="next">

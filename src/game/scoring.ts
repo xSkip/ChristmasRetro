@@ -37,6 +37,20 @@ export function timeboxBonus(run: RunState, station: Station, settings: Settings
   return meltBonus(ks.points, elapsed(clock, now), timeboxMs(station), settings.meltMinutes * MINUTE);
 }
 
+/** Share of the mission timebox used so far (0..1, capped). 0 if the mission has not started. */
+export function timeboxProgress(run: RunState, station: Station, now: number): number {
+  const clock = run.stationClocks[station.id];
+  const total = timeboxMs(station);
+  if (!clock || total <= 0) return 0;
+  return Math.min(1, elapsed(clock, now) / total);
+}
+
+/** Time left in the mission timebox before the snowman starts to melt (negative = overrun). */
+export function timeboxRemainingMs(run: RunState, station: Station, now: number): number {
+  const clock = run.stationClocks[station.id];
+  return timeboxMs(station) - (clock ? elapsed(clock, now) : 0);
+}
+
 export function questionStepMs(): number {
   const riddle = stationById('riddle');
   return (riddle.steps.find((s) => s.id === 'questions')?.minutes ?? 6) * MINUTE;

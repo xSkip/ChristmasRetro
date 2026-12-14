@@ -1,4 +1,4 @@
-import { BADGES, BONUS_RIDDLE, CHECKOUT_PROMPTS, GIFTS, HINT_COST, MAX_HINTS, RIDDLE, STATIONS, SURPRISE_CARDS } from '../content/content';
+import { BADGES, BONUS_RIDDLE, CHECKOUT_PROMPTS, GIFTS, HINT_COST, MAX_HINTS, RIDDLE, STATIONS, SURPRISE_CARDS, SURPRISE_TASK } from '../content/content';
 import { elapsed } from '../game/clock';
 import { rankEntries, totalAllTeams } from '../game/ranking';
 import { handoverOrder } from '../game/santa';
@@ -11,6 +11,7 @@ import {
   scoreRun,
   teamTitle,
   timeboxBonus,
+  timeboxProgress,
   type StationScore,
 } from '../game/scoring';
 import { bonusRiddleAvailable } from '../game/state';
@@ -140,7 +141,7 @@ function Work({ state, run, station, now }: { state: AppState; run: RunState; st
   const side = (
     <aside class="work-side">
       <StepList station={station} run={run} />
-      {tb && <Snowman value={timeboxBonus(run, station, state.settings, now)} max={tb.points} />}
+      {tb && <Snowman value={timeboxBonus(run, station, state.settings, now)} max={tb.points} sun={timeboxProgress(run, station, now)} />}
       {station.multiplierWithPowerUp && powerUpActive(run) && <div class="powerup-badge">⚡ Power-up aktiv ×1,5</div>}
     </aside>
   );
@@ -283,6 +284,7 @@ function SurpriseWork({ run }: { run: RunState }) {
               <>
                 <span class="card-emoji">{card.emoji}</span>
                 <p>{card.text}</p>
+                <p class="card-task" data-testid="card-task">{SURPRISE_TASK}</p>
               </>
             )}
           </div>

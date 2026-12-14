@@ -83,11 +83,39 @@ export function Countdown({ remainingMs, big = false }: { remainingMs: number; b
 }
 
 /** Melting snowman for the timebox bonus. */
-export function Snowman({ value, max }: { value: number; max: number }) {
+/** Sun that slowly comes out from behind a cloud; fully out = mission timebox used up. */
+export function SunCloud({ progress }: { progress: number }) {
+  const p = Math.max(0, Math.min(1, progress));
+  const dx = -92 * p;
+  const dy = -18 * p;
+  return (
+    <svg class={`sun-cloud ${p >= 1 ? 'sun-full' : ''}`} viewBox="0 0 200 110" width="240" height="132" aria-hidden="true" data-testid="sun" data-progress={p.toFixed(2)}>
+      <g class="sun" style={{ transform: `translate(${dx}px, ${dy}px)` }}>
+        <g stroke="#f5b82e" stroke-width="5" stroke-linecap="round" opacity={Math.min(1, p * 1.6)}>
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i * Math.PI) / 6;
+            return <line key={i} x1={120 + Math.cos(a) * 32} y1={62 + Math.sin(a) * 32} x2={120 + Math.cos(a) * 42} y2={62 + Math.sin(a) * 42} />;
+          })}
+        </g>
+        <circle cx="120" cy="62" r="26" fill="#ffd34d" stroke="#f0a81c" stroke-width="3" />
+      </g>
+      <g class="cloud" fill="#f4f6fb" stroke="#b9c6d6" stroke-width="2">
+        <ellipse cx="122" cy="76" rx="60" ry="22" />
+        <circle cx="96" cy="62" r="24" />
+        <circle cx="130" cy="50" r="30" />
+        <circle cx="160" cy="66" r="21" />
+        <ellipse cx="122" cy="80" rx="58" ry="18" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
+export function Snowman({ value, max, sun }: { value: number; max: number; sun?: number }) {
   const f = max > 0 ? value / max : 0;
   const melt = 1 - f;
   return (
     <div class="snowman" data-testid="snowman" data-value={value}>
+      {sun !== undefined && <SunCloud progress={sun} />}
       <svg viewBox="0 0 120 150" width="120" height="150" aria-hidden="true">
         <ellipse cx="60" cy="142" rx={20 + 40 * melt} ry={4 + 5 * melt} fill="#cfe6f5" opacity="0.9" />
         <g transform={`translate(60 140) scale(${1 - 0.15 * melt} ${Math.max(0.05, f)}) translate(-60 -140)`}>

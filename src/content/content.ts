@@ -149,9 +149,8 @@ export const STATIONS: Station[] = [
       'Santa ist NICHT der Product Owner: „Santa steht für alles, was von außen auf uns einprasselt.“',
     ],
     steps: [
-      { id: 'look', title: 'Blick zurück', minutes: 2, prompt: 'Engpass & gemeinsamer Satz: Was davon wollen wir ändern?' },
-      { id: 'focus', title: 'Impuls Fokus', minutes: 1, prompt: 'Was hat uns diesen Sprint vom Fokus abgebracht?' },
-      { id: 'wishes', title: 'Wünsche schreiben', minutes: 3, prompt: '„Ich wünsche mir, dass wir …“ – 1 bis 3 Wünsche pro Person' },
+      { id: 'look', title: 'Rückblick & Impuls', minutes: 2, prompt: 'Schaut an die Wand: euer größter Engpass (Mission 1) und euer Satz zur Zusammenarbeit (Mission 2). Was davon soll sich ändern?\nUnd: Was hat uns in diesem Sprint vom Fokus abgebracht?' },
+      { id: 'wishes', title: 'Wünsche schreiben', minutes: 4, prompt: '„Ich wünsche mir, dass wir …“ – 1 bis 3 Wünsche pro Person' },
       { id: 'cluster', title: 'Vorlesen & Clustern', minutes: 3, prompt: 'Vorlesen, Doppelte zusammenlegen' },
       { id: 'vote', title: 'Schlitten beladen', minutes: 2, prompt: 'Dot-Voting: 3 Punkte pro Person. Die Top 3 kommen auf den Schlitten!' },
     ],
@@ -294,11 +293,13 @@ export const BONUS_RIDDLE: Riddle = {
 export const HINT_COST = 30;
 export const MAX_HINTS = 2;
 
+export const SURPRISE_TASK = '⏱️ Einigt euch in 60 Sekunden auf EINE Antwort: Wie macht ihr das im echten Sprint?';
+
 export const SURPRISE_CARDS = [
-  { emoji: '🎅', text: 'Santa ändert die Prioritäten! Wie geht ihr damit um?' },
-  { emoji: '🧝', text: 'Ein Elf fällt aus! Wie organisiert ihr euch?' },
-  { emoji: '🎁', text: 'Eine Lieferung ist blockiert! Wie helft ihr gemeinsam?' },
-  { emoji: '🦌', text: 'Rudolph hat eine bessere Idee! Wie entscheidet ihr?' },
+  { emoji: '🎅', text: 'Santa ändert mitten im Sprint die Prioritäten! Wie geht ihr damit um?' },
+  { emoji: '🧝', text: 'Ein Elf fällt kurzfristig eine Woche aus! Wie verteilt ihr seine Arbeit?' },
+  { emoji: '🎁', text: 'Eure Arbeit hängt bei einem anderen Team fest! Was tut ihr als Erstes?' },
+  { emoji: '🦌', text: 'Rudolph hat mitten im Sprint eine bessere Idee als euer Plan! Wie entscheidet ihr, ob ihr umschwenkt?' },
 ];
 
 export const GIFTS = [

@@ -13,9 +13,11 @@ import {
   teamTitle,
   timeLeftBonus,
   timeboxMs,
+  timeboxProgress,
+  timeboxRemainingMs,
 } from '../src/game/scoring';
 import { DEFAULT_SETTINGS, newRun } from '../src/game/state';
-import { ELVES, MIN } from './helpers';
+import { ELVES, Game, MIN } from './helpers';
 
 const S = DEFAULT_SETTINGS;
 const run = () => newRun('r', 'Team', ELVES, false, 0);
@@ -174,5 +176,31 @@ describe('totals, streak, badges, title', () => {
     expect(rescueMeter(r)).toBe(80);
     r.completed.push('m5');
     expect(rescueMeter(r)).toBe(100);
+  });
+});
+
+describe('sun progress and remaining mission time', () => {
+  it('follows the mission clock and freezes in the check', () => {
+    const g = new Game().newRun().do({ type: 'START' }).goTo('m2', 'work');
+    const m2 = stationById('m2'); // 9 min timebox
+    expect(timeboxMs(m2)).toBe(9 * MIN);
+    expect(timeboxProgress(g.run, m2, g.now)).toBe(0);
+    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(9 * MIN);
+    g.wait(3 * MIN);
+    expect(timeboxProgress(g.run, m2, g.now)).toBeCloseTo(1 / 3);
+    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(6 * MIN);
+    g.wait(7 * MIN);
+    expect(timeboxProgress(g.run, m2, g.now)).toBe(1);
+    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(-1 * MIN);
+    g.goTo('m2', 'check');
+    const frozen = timeboxRemainingMs(g.run, m2, g.now);
+    g.wait(5 * MIN);
+    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(frozen);
+  });
+
+  it('is zero before a mission has started', () => {
+    const run = newRun('r', 'Team', ELVES, false, 0);
+    expect(timeboxProgress(run, stationById('m1'), 0)).toBe(0);
+    expect(timeboxRemainingMs(run, stationById('m1'), 0)).toBe(13 * MIN);
   });
 });

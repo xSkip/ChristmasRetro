@@ -115,6 +115,11 @@ h2 { font-size: 48px; }
 .snowman-label { font-size: 28px; }
 .snowman-label strong { color: var(--gold); font-size: 36px; }
 .snowman svg g { transition: transform 1s; }
+.sun-cloud { display: block; margin: 0 auto -6px; overflow: visible; }
+.sun-cloud .sun { transition: transform 1s linear; }
+.sun-cloud.sun-full .sun circle { filter: drop-shadow(0 0 12px #ffd34d); animation: sunpulse 2s ease-in-out infinite alternate; }
+@keyframes sunpulse { from { filter: drop-shadow(0 0 6px #ffd34d); } to { filter: drop-shadow(0 0 22px #ffb300); } }
+@media (prefers-reduced-motion: reduce) { .sun-cloud.sun-full .sun circle { animation: none; } }
 
 /* intro */
 .incoming-call { position: absolute; z-index: 1; left: 50%; top: 260px; transform: translateX(-50%); text-align: center; background: var(--panel-red); animation: alarm 0.8s ease-in-out infinite alternate; }
@@ -150,13 +155,15 @@ h2 { font-size: 48px; }
 
 /* surprise */
 .surprise { display: flex; align-items: center; justify-content: center; gap: 80px; height: 100%; }
-.card { width: 760px; height: 560px; perspective: 1600px; }
+.card { width: 860px; height: 580px; perspective: 1600px; }
 .card-inner { position: relative; width: 100%; height: 100%; transition: transform 1s; transform-style: preserve-3d; }
 .card.flipped .card-inner { transform: rotateY(180deg); }
 .card-back, .card-front { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 30px; border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
 .card-back { background: var(--panel-red); font-size: 200px; }
 .card-front { background: var(--panel); transform: rotateY(180deg); font-family: var(--serif); font-size: 52px; }
-.card-emoji { font-size: 120px; }
+.card-emoji { font-size: 100px; }
+.card-front p { margin: 10px 0; }
+.card-task { font-family: var(--sans); font-size: 30px; color: var(--gold); margin-top: 24px !important; }
 
 /* santa */
 .santa-chain ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -246,6 +253,8 @@ h2 { font-size: 48px; }
 .c-where { font-size: 18px; margin: 4px 0 12px; }
 .c-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .c-timer { display: flex; align-items: center; gap: 8px; }
+.mission-time { font-size: 15px; }
+.mission-time.melting { color: #e8742a; font-weight: 700; }
 .c-timer .t { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .c-tools { display: flex; gap: 8px; margin-bottom: 12px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }

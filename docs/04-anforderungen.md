@@ -90,7 +90,7 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | FA-40 | Jeder Arbeitsschritt hat einen Timer (Start/Pause/Reset), groß in der Beamer-Ansicht. | M | – |
 | FA-41 | Akustisches Signal 30 Sekunden vor Ende und bei Ablauf | S | Abschaltbar über Ton aus. |
 | FA-42 | Pro Mission gibt es einen **Timebox-Bonus**, dargestellt als **Schneemann**. Die Timebox einer Mission ist die Summe ihrer Arbeitsschritte. | M | – |
-| FA-43 | Nach Ablauf der Missions-Timebox **schmilzt** der Bonus linear über eine einstellbare Dauer (Standard 2 Min.) auf 0. | M | Nach 1 Min. Überzug sind noch 50 % übrig (auf 5 gerundet). Die Animation zeigt den Schneemann schmelzen. |
+| FA-43 | Nach Ablauf der Missions-Timebox **schmilzt** der Bonus linear über eine einstellbare Dauer (Standard 2 Min.) auf 0. | M | Nach 1 Min. Überzug sind noch 50 % übrig (auf 5 gerundet). Die Animation zeigt den Schneemann schmelzen. Während der Mission kommt am Beamer eine Sonne hinter einer Wolke hervor (statt einer Missions-Uhr); ganz draußen = Timebox vorbei. Die Konsole zeigt die Restzeit bis Schmelzbeginn als Zahl. |
 | FA-44 | Der Bonus wird beim Wechsel in den Missions-Check eingefroren und dort automatisch als Keystone angezeigt. | M | Der Moderator kann ihn nicht manuell setzen. |
 | FA-45 | Pausierte Timer zählen nicht als Überzug. | M | – |
 
