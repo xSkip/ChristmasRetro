@@ -16,7 +16,7 @@ export const STATIONS: Station[] = [
     voice: 'audio/voice-intro.mp3',
     teaser: 'Ein Notruf geht ein …',
     story:
-      'BREAKING NEWS AUS DEM NORDPOL! Weihnachten ist in Gefahr! Die Elfen arbeiten an zu vielen Dingen gleichzeitig, die Rentiere reden nicht mehr miteinander, und Santa ändert ständig die Prioritäten. Niemand weiß, ob alle Geschenke rechtzeitig fertig werden. Eure Mission: Rettet Weihnachten, bevor es zu spät ist! Ho-ho-help!',
+      'Weihnachten ist in Gefahr! Die Elfen arbeiten an zu vielen Dingen gleichzeitig, die Rentiere reden nicht mehr miteinander, und Santa ändert ständig die Prioritäten. Niemand weiß, ob alle Geschenke rechtzeitig fertig werden. Eure Mission: Rettet Weihnachten, bevor es zu spät ist! Ho-ho-help!',
     moderation:
       'Regeln: „Ihr seid ab jetzt das Christmas Rescue Team. Das Rescue Meter zeigt, wie weit Weihnachten gerettet ist. Jede Mission bringt es ein Stück weiter, und am Ende wird Weihnachten gerettet sein, versprochen. Wie gut ihr es rettet, zeigen die Geschenke. Vor jeder Mission seht ihr, womit ihr Geschenke verdient. Nach jeder Mission prüfen wir gemeinsam, was ihr geschafft habt. Und jetzt braucht jeder Elf einen Namen!“',
     tips: [
@@ -302,18 +302,18 @@ export const SURPRISE_CARDS = [
 ];
 
 export const GIFTS = [
-  { emoji: '🧭', name: 'Kompass', strength: 'gibt Orientierung' },
-  { emoji: '🔋', name: 'Powerbank', strength: 'bringt Energie ins Team' },
-  { emoji: '🛡️', name: 'Schutzschild', strength: 'schützt vor unnötigem Druck' },
-  { emoji: '🔦', name: 'Taschenlampe', strength: 'bringt Licht in unklare Themen' },
-  { emoji: '🧰', name: 'Werkzeugkasten', strength: 'hat für jedes Problem eine Lösung' },
-  { emoji: '🌉', name: 'Brücke', strength: 'verbindet Menschen und Teams' },
-  { emoji: '🔍', name: 'Lupe', strength: 'sieht die wichtigen Details' },
-  { emoji: '⚓', name: 'Anker', strength: 'bleibt ruhig, wenn es stürmt' },
-  { emoji: '🎺', name: 'Trompete', strength: 'spricht Dinge offen an' },
-  { emoji: '🧩', name: 'Puzzlestück', strength: 'fügt alles zusammen' },
-  { emoji: '☕', name: 'Thermoskanne', strength: 'sorgt für Wärme und gute Stimmung' },
-  { emoji: '🗺️', name: 'Landkarte', strength: 'behält das große Ganze im Blick' },
+  { emoji: '🧭', name: 'Kompass', strength: 'uns Orientierung gibst' },
+  { emoji: '🔋', name: 'Powerbank', strength: 'Energie ins Team bringst' },
+  { emoji: '🛡️', name: 'Schutzschild', strength: 'uns vor unnötigem Druck schützt' },
+  { emoji: '🔦', name: 'Taschenlampe', strength: 'Licht in unklare Themen bringst' },
+  { emoji: '🧰', name: 'Werkzeugkasten', strength: 'für jedes Problem eine Lösung hast' },
+  { emoji: '🌉', name: 'Brücke', strength: 'Menschen und Teams verbindest' },
+  { emoji: '🔍', name: 'Lupe', strength: 'die wichtigen Details siehst' },
+  { emoji: '⚓', name: 'Anker', strength: 'ruhig bleibst, wenn es stürmt' },
+  { emoji: '🎺', name: 'Trompete', strength: 'Dinge offen ansprichst' },
+  { emoji: '🧩', name: 'Puzzlestück', strength: 'alles zusammenfügst' },
+  { emoji: '☕', name: 'Thermoskanne', strength: 'für Wärme und gute Stimmung sorgst' },
+  { emoji: '🗺️', name: 'Landkarte', strength: 'das große Ganze im Blick behältst' },
 ];
 
 export const CHECKOUT_PROMPTS = [
