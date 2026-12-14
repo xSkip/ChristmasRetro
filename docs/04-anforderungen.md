@@ -146,7 +146,7 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | FA-102 | **Ranking-Enthüllung:** Trommelwirbel, Teams von unten nach oben aufgedeckt, aktuelles Team hervorgehoben | M | Bei nur einem Team: Platz 1 mit Hinweis „vorläufig, weitere Teams folgen“ |
 | FA-103 | Ranking zeigt zusätzlich **„Alle Teams zusammen haben X Geschenke gerettet“**. | S | – |
 | FA-104 | Positive Rahmung: keine roten Farben, kein „Letzter Platz“, jeder Platz mit Teamtitel | M | – |
-| FA-105 | Check-out-Fragen am Beamer; Keystone „Jede Person hat teilgenommen“ | M | – |
+| FA-105 | Check-out-Fragen am Beamer; Keystone „Jede Person hat teilgenommen“. **Reihenfolge im Finale:** Mission Accomplished → Check-out → Bilanz → Ranking → Abschluss | M | Punktzahl steht vor der Ranking-Enthüllung fest. |
 | FA-106 | **Zertifikat „Christmas Promise“** druckbar (A4 quer): Teamname, Titel, Elfennamen, Geschenke, Abzeichen, **leere Linien** für das Experiment zum Ausfüllen von Hand | S | Druckvorschau passt auf eine Seite. |
 | FA-107 | Abschluss-Folie „Nordpol-Schweigegelübde“ (Rätsellösung nicht verraten) | K | – |
 
@@ -263,7 +263,7 @@ Ergibt sich aus dem ersten zutreffenden Abzeichen in folgender Reihenfolge: ⭐ 
 
 | ID | Asset | Werkzeug | Prio |
 |---|---|---|:-:|
-| AS-01 | Einheitlicher Illustrationsstil (Stilreferenz zuerst festlegen) | Higgsfield | M |
+| AS-01 | Einheitlicher Illustrationsstil **Bilderbuch** (Aquarell/Gouache, warm). `docs/stilproben/1-bilderbuch.png` dient als Stilreferenz für alle weiteren Bilder. | Higgsfield | M |
 | AS-02 | Bilder: Notruf, 5 Missionen, Rätsel, Finale (je 1, 16:9) | Higgsfield | M |
 | AS-03 | Nordpol-Karte mit 8 Stationen | Higgsfield + SVG-Overlay | S |
 | AS-04 | 12 Geschenk-Icons | Higgsfield | S |
@@ -288,6 +288,8 @@ Voraussetzung für AS-06 bis AS-08: eigener ElevenLabs-API-Key (Text to Speech, 
 | NFA-05 | Gesamtgröße ≤ 25 MB (Bilder WebP, Audio komprimiert) | S | Build-Report |
 | NFA-06 | Erster Ladevorgang ≤ 3 s, Stationswechsel ≤ 300 ms | S | – |
 | NFA-07 | **Datenschutz:** keine Analytics, keine externen Requests zur Laufzeit, keine echten Namen | M | Test: keine Requests an fremde Domains |
+| NFA-10 | **Bilderbuch-Stil am Beamer:** Text nie direkt auf hellen Bildflächen, sondern auf dunklen, leicht transparenten Tafeln (Tannengrün/Weinrot mit cremeweißer Schrift). Bilder mit leichter Vignette, damit Ränder am Beamer nicht ausbleichen. | M | Kontrastprüfung NFA-01 auf den Tafeln |
+| NFA-11 | Schriften und alle Assets **selbst gehostet** (keine Google-Fonts-Requests, vgl. NFA-07) | M | Test aus NFA-07 |
 | NFA-08 | Bewegungsreduktion: Animationen bei `prefers-reduced-motion` abgeschwächt | K | – |
 | NFA-09 | Keine Datenverluste bei Reload/Absturz (siehe FA-115) | M | E2E-Test |
 
@@ -316,7 +318,7 @@ Voraussetzung für AS-06 bis AS-08: eigener ElevenLabs-API-Key (Text to Speech, 
 |---|---|---|
 | OP-1 | Review Mission 3 „Wunschzettel“ (IN-02) | Mario |
 | OP-2 | Auswahl des Rätsels (IN-03) | Mario |
-| OP-3 | ElevenLabs-API-Key für dieses Projekt | Mario |
-| OP-4 | **Firmenlaptop:** Welcher Browser? Ist `xskip.github.io` erreichbar, oder blockt die Firmen-IT? (Sonst: lokale Kopie als Fallback einplanen) | Mario |
-| OP-5 | Illustrationsstil: z. B. warmes Bilderbuch, Pixel-Art-Retro, Papier-Scherenschnitt? | Mario |
+| ~~OP-3~~ | ~~ElevenLabs-API-Key~~ → allgemeiner Server-Key vorhanden | erledigt |
+| ~~OP-4~~ | ~~**Firmenlaptop:**~~ → läuft auf dem Firmenlaptop, github.io erreichbar. Alt: Welcher Browser? Ist `xskip.github.io` erreichbar, oder blockt die Firmen-IT? (Sonst: lokale Kopie als Fallback einplanen) | Mario |
+| ~~OP-5~~ | ~~Illustrationsstil~~ → **Bilderbuch** (2026-12-14) | erledigt |
 | OP-6 | Punktewerte nach Generalprobe nachjustieren | gemeinsam |
