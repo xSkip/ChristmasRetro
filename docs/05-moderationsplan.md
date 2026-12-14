@@ -20,7 +20,7 @@
 - [ ] **Probelauf** im Raum mit Beamer: Bildschirm erweitern, Beamer-Fenster auf den Beamer ziehen, Vollbild (`F`)
 - [ ] Lautsprecher testen (Notruf-Alarm ist laut, Lautstärke in den Einstellungen festlegen)
 - [ ] Probelauf in der Admin-Ansicht löschen bzw. als Probelauf markieren
-- [ ] Zertifikat einmal testweise drucken (A4 quer)
+- [ ] Zertifikat einmal testweise als PDF speichern (A4 quer)
 
 ### Material pro Team
 
@@ -30,7 +30,6 @@
 | Filzstifte (dick, gut lesbar) | 1 pro Person |
 | Klebepunkte für Dot-Voting | 3 pro Person + 3 Reserve |
 | Flipchart-Papier / Wandfläche | 5 Bögen |
-| Ausgedrucktes Zertifikat | 1 (oder nach dem Finale drucken) |
 | *Optional:* Weihnachtsmützen, Kekse | – |
 
 ### Wandaufbau (vor Teambeginn, ca. 10 Min.)
@@ -409,7 +408,7 @@ Bei nur einem Team bisher:
 
 **Direkt nach der Retro:**
 - [ ] Foto der Wand (für das Team, **nicht** in die Website)
-- [ ] Zertifikat dem Team geben bzw. später drucken
+- [ ] Zertifikat als PDF speichern (Druckansicht → „Als PDF speichern“) und ans Team schicken
 - [ ] Konsole: Durchlauf abgeschlossen? (erscheint im Ranking)
 - [ ] **Export** als Sicherung (JSON)
 
@@ -427,7 +426,7 @@ Bei nur einem Team bisher:
 
 | # | Frage |
 |---|---|
-| MP-1 | Einverstanden, dass der Check-out **vor** dem Ranking kommt (siehe Finale)? |
-| MP-2 | Druckst du das Zertifikat vor Ort (Drucker im Büro?) oder schickst du es danach als PDF? |
-| MP-3 | Post-it-Farben: Hast du 3 Farben, oder sollen die Kategorien in M1 anders unterschieden werden (z. B. Bereiche an der Wand)? |
-| MP-4 | Bist du in den Teams bekannt als Coach, oder brauchst du einen kurzen Einstieg zu dir? |
+| ~~MP-1~~ | Check-out vor dem Ranking → **bestätigt** |
+| ~~MP-2~~ | Zertifikat → **als PDF** (Druckansicht → „Als PDF speichern“), nach der Retro verschicken |
+| ~~MP-3~~ | 3 Post-it-Farben → **vorhanden** |
+| ~~MP-4~~ | Einstieg zum Coach → **nicht nötig**, alle kennen Mario |
