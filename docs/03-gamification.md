@@ -29,7 +29,7 @@ Die Trennung ist wichtig: **Kein Team „verliert“ Weihnachten.** Der Wettbewe
 | 6 | **Schmelzender Zeitbonus:** Der Timebox-Bonus ist ein Schneemann, der nach Ablauf der Zeit langsam schmilzt | **Verlustaversion:** Etwas zu verlieren motiviert stärker als etwas zu gewinnen | Timeboxen werden eingehalten, ohne dass du drängen musst |
 | 7 | **Hinweise kaufen** im Rätsel | **Verlustaversion** + echte **Entscheidung** | Das Team muss gemeinsam abwägen: Zeit oder Punkte? |
 | 8 | **Überraschungskarte** wird zufällig gezogen | **Variable Belohnung:** Unvorhersehbares hält Aufmerksamkeit | Wachmacher in der Mitte der Retro |
-| 9 | **Power-up aus Secret Santa:** Wenn alle beschenkt wurden, zählen die Geschenke in Mission 5 **doppelt** | **Belohnung, die auf das Wichtigste lenkt** | Wertschätzung und der Rettungsplan werden zu den punktstärksten Teilen. Genau dort entsteht der größte Lerneffekt. |
+| 9 | **Power-up aus Secret Santa:** Wenn alle beschenkt wurden, zählen die Geschenke in Mission 5 **×1,5** | **Belohnung, die auf das Wichtigste lenkt** | Wertschätzung und der Rettungsplan werden zu den punktstärksten Teilen. Genau dort entsteht der größte Lerneffekt. |
 | 10 | **Serienbonus „Rentier-Formation“:** Alle Timeboxen in Folge gehalten | **Streak-Effekt:** Eine Serie will man nicht reißen lassen | Disziplin über die ganze Retro |
 | 11 | **Team-Keystones statt Einzelpunkte** („Jede Person hat …“) | **Positive Interdependenz:** Ich gewinne nur, wenn alle dabei sind | Stille Personen werden aktiv eingebunden, durch das Team, nicht durch dich |
 | 12 | **Elfennamen und Teamname** | **IKEA-Effekt / Identifikation:** Selbst Geschaffenes wird höher bewertet | Rollenspiel senkt Hemmungen |
@@ -108,9 +108,9 @@ Einheit: 🎁 Geschenke.
 | Jede Person wurde beschenkt | 80 |
 | Geschenke mit konkreter Situation begründet | 40 |
 | Timebox gehalten | 30 |
-| **Power-up aktiviert:** Mission 5 zählt ×2 | – |
+| **Power-up aktiviert:** Mission 5 zählt ×1,5 | – |
 
-### Mission 5: Der Weihnachtsrettungsplan (×2 mit Power-up)
+### Mission 5: Der Weihnachtsrettungsplan (×1,5 mit Power-up)
 | Keystone | 🎁 |
 |---|---:|
 | Problem beschrieben | 30 |
@@ -151,3 +151,16 @@ Der **Teamtitel** im Finale ergibt sich aus der stärksten Kategorie bzw. dem se
 2. **Power-up ×2 für Mission 5:** Gute Idee oder zu starke Gewichtung?
 3. **Schmelzender Zeitbonus:** Schmilzt der Bonus nach Ablauf langsam (z. B. über 2 Min.) oder ist er sofort weg?
 4. **Zwei Fenster** (Beamer + Konsole): Kannst du an den Retro-Orten den Bildschirm erweitern statt spiegeln?
+
+---
+
+## 7. Entscheidungen (Runde 3)
+
+| # | Thema | Entscheidung |
+|---|---|---|
+| E17 | Nachweihnachts-Bonus | Interessant, **optional** als Follow-up. Wird eingeplant, hat aber niedrige Priorität. |
+| E18 | Power-up | **×1,5** statt ×2 (vorsichtige Gewichtung) |
+| E19 | Zeitbonus | **Schmilzt langsam weg** (Schneemann-Animation). Die Dauer ist einstellbar, Vorschlag 2 Min. |
+| E20 | Bildschirme | Erweitern ist möglich. Zwei-Fenster-Modus (Beamer + Konsole) ist Standard. |
+
+Die verbindlichen Punktwerte stehen ab jetzt im Anforderungsdokument [`04-anforderungen.md`](04-anforderungen.md).
