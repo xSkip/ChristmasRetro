@@ -57,7 +57,7 @@ Baut auf [`01-analyse.md`](01-analyse.md) auf.
 - *Hinweise:* 1) Die neuen Elfen waren fleißig und geschickt. 2) Die erfahrenen Elfen haben kaum ein Geschenk gebaut.
 - *Lösung:* Die neuen Elfen kamen erst im Dezember. Die erfahrenen Elfen waren den ganzen Monat damit beschäftigt, sie einzuarbeiten. *(Brooks' Law, Überleitung zu Mission 1)*
 
-Für die Umsetzung schreibe ich insgesamt ca. 6–8 Rätsel, damit bei mehreren Teams keine Wiederholung nötig ist.
+**Entscheidung (Runde 2):** Alle Teams bekommen **dasselbe Rätsel**, damit Zeit und gekaufte Hinweise vergleichbar sind. Welches der drei, ist noch offen (Mario prüft die Rätsel noch).
 
 ---
 
@@ -148,3 +148,17 @@ Die Website zeigt eine Gesamtuhr mit Soll/Ist, damit du jederzeit siehst, ob du 
 3. **Preis:** Gibt es für das Siegerteam etwas Reales, z. B. Kekse oder einen Wanderpokal? Das verstärkt den Wettbewerb deutlich, auch im Guten wie im Schlechten.
 4. **Mission 3:** Passt der ausgearbeitete Wunschzettel?
 5. **Nordpol-Krimis:** Passen die drei Beispielrätsel von Ton und Schwierigkeit her?
+
+---
+
+## 8. Entscheidungen (Runde 2)
+
+| # | Thema | Entscheidung |
+|---|---|---|
+| E13 | Rätsel | Ein Rätsel für alle Teams (fair bei Zeit und Hinweisen). Auswahl offen. |
+| E14 | Ranking | Im Finale vorläufiges Ranking. Nach der letzten Retro bekommen alle Teams das finale Ranking als Bild. |
+| E15 | Zeitraum | Alle Retros finden kurz vor Weihnachten statt. Wenn sich das Spiel herumspricht, ist das erwünscht (Vorfreude). |
+| E16 | Preis | Kein Sachpreis. Der Gewinn ist das Gelernte, denn Punkte gibt es nur für sinnvolles Retro-Verhalten. |
+| – | Offen | Mario prüft noch den Wunschzettel (Abschnitt 3) und die Beispielrätsel (Abschnitt 2). |
+
+Hinweis: Wenn sich das Spiel herumspricht, kann sich auch die Rätsellösung herumsprechen. Vorschlag: Am Ende jeder Retro legt das Team ein augenzwinkerndes **„Nordpol-Schweigegelübde“** ab. Das ist ein kleines Ritual, kostet nichts und schützt die Fairness.
