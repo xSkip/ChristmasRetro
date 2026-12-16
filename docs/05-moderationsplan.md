@@ -159,6 +159,7 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 **Stolpersteine:**
 - *Eine Person stellt alle Fragen:* „Wer hat noch nicht gefragt? Ohne die Frage von allen gibt es den Bonus nicht.“ Das Team regelt das dann meist selbst.
 - *Team rät wild:* Nach 3 Min. darauf hinweisen, dass man Hinweise kaufen kann.
+- *Punktestand rutscht ins Minus:* Ist gewollt. Der kleine Schockmoment („Das wird schwieriger als gedacht!“) motiviert. In den Missionen sammelt das Team schnell wieder Geschenke. Nicht entschuldigen, eher augenzwinkernd: „Santa ist streng, aber gerecht.“
 
 ---
 
