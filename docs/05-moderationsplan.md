@@ -26,7 +26,7 @@
 
 | Material | Menge |
 |---|---|
-| Post-its in **3 Farben** (z. B. Gelb, Pink, Grün) | 1 Block pro Farbe und Person |
+| Post-its (eine Farbe genügt) | 1 Block pro Person + 1 für die Moderation |
 | Filzstifte (dick, gut lesbar) | 1 pro Person |
 | Klebepunkte für Dot-Voting | 3 pro Person + 3 Reserve |
 | Flipchart-Papier / Wandfläche | 5 Bögen |
@@ -167,17 +167,19 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 **Ziel:** Daten zum Sprint sammeln, den größten Engpass benennen.
 
 **Ablauf:**
-1. Briefing (Beamer zeigt Geschichte + Keystones), dann **stilles Schreiben**: je Post-it ein Gedanke, Farbe = Kategorie. **(5 Min.)**
-2. Reihum vorstellen und an der Wand clustern. **(6 Min.)**
-3. **Größten Engpass** gemeinsam in einem Satz formulieren, auf die Wand schreiben. **(2 Min.)**
-4. Missions-Check. **(1 Min.)**
+1. **Werkstatt-Inventur im Plenum:** Das Team ruft rein, du schreibst mit (ein Gedanke pro Zettel) und klebst an die Wand. **(4 Min.)**
+   - 🎁 **Fertige Geschenke:** Was haben wir geliefert?
+   - 🧸 **Unfertige Spielsachen:** Was ist liegen geblieben – **und woran hing es?** Immer nachfragen, bis der Grund auf dem Zettel steht, nicht nur die Ticketnummer.
+2. **Stilles Schreiben:** 🔥 **Überlastete Elfen:** „Wo hattest du zu viel parallel oder Stress?“ Jede Person schreibt mindestens einen Zettel. **(3 Min.)**
+3. Kurz vorstellen und zu Geschenken und Spielsachen an die Wand hängen, Ähnliches clustern. **(4 Min.)**
+4. **Größten Engpass** gemeinsam in einem Satz formulieren, auf die Wand schreiben. **(2 Min.)**
+5. Missions-Check. **(1 Min.)**
+
+**Warum gemischt?** Geliefertes und Liegengebliebenes sind Fakten, die alle gleich im Kopf haben. Still geschrieben entstünden viele Doppelte. Stress erlebt jede Person anders, und Stillere sagen ihn im Plenum oft nicht. Darum wird nur dieser Teil still geschrieben.
 
 **Moderationstext:**
-> „Alle Elfen sind beschäftigt, aber kaum ein Geschenk wird fertig. Überall liegt angefangene Arbeit herum. Schaut auf euren letzten Sprint:
-> 🎁 **Gelb – Fertige Geschenke:** Was haben wir erfolgreich geliefert?
-> 🧸 **Pink – Unfertige Spielsachen:** Was haben wir begonnen, aber nicht abgeschlossen?
-> 🔥 **Grün – Überlastete Elfen:** Wo hatten wir zu viel parallele Arbeit oder Stress?
-> Fünf Minuten, jeder für sich, ein Gedanke pro Zettel.“
+> „Alle Elfen sind beschäftigt, aber kaum ein Geschenk wird fertig. Überall liegt angefangene Arbeit herum. Wir machen Inventur: Ruft mir zu, was wir im letzten Sprint geliefert haben – und was liegen geblieben ist. Ich schreibe mit.“
+> Danach: „Und jetzt jeder für sich: Wo hattest du zu viel parallel oder Stress? Mindestens ein Zettel pro Person.“
 
 **Engpass-Frage:** „Wenn ihr eine Sache aus der Werkstatt räumen dürftet, damit mehr Geschenke fertig werden: Was wäre das?“
 
@@ -185,8 +187,8 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 
 | Keystone | 🎁 | Bewertungsregel |
 |---|---:|---|
-| Jede Person hat mindestens ein Post-it geschrieben | 50 | – |
-| Alle drei Kategorien haben Einträge | 30 | Mindestens ein Post-it je Farbe |
+| Jede Person hat einen Stress-Zettel geschrieben | 50 | – |
+| Bei jeder unfertigen Spielsache steht der Grund | 30 | Nicht nur Ticketnummer/Titel (✅ „wartete 4 Tage auf Review“) |
 | Post-its geclustert | 30 | Ähnliches hängt sichtbar beieinander. |
 | Größter Engpass in einem Satz formuliert | 80 | **Ein** Satz, beschreibt **wo Arbeit hängt** (nicht wer schuld ist). ✅ „Stories warten tagelang auf Review.“ ❌ „Max reviewt zu langsam.“ |
 | Engpass mit konkretem Beispiel belegt | 40 | Jemand nennt eine konkrete Situation aus dem Sprint. |
@@ -429,5 +431,5 @@ Bei nur einem Team bisher:
 |---|---|
 | ~~MP-1~~ | Check-out vor dem Ranking → **bestätigt** |
 | ~~MP-2~~ | Zertifikat → **als PDF** (Druckansicht → „Als PDF speichern“), nach der Retro verschicken |
-| ~~MP-3~~ | 3 Post-it-Farben → **vorhanden** |
+| ~~MP-3~~ | Post-it-Farben → **nicht mehr nötig** (Kategorien ohne Farben) |
 | ~~MP-4~~ | Einstieg zum Coach → **nicht nötig**, alle kennen Mario |

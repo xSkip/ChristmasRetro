@@ -254,7 +254,7 @@ test('projector text has sufficient contrast (NFA-01)', async ({ context }) => {
   const consolePage = await openConsole(context);
   await createRun(consolePage);
   const beamer = await openBeamer(context);
-  for (const where of [/Notruf.*Briefing/, /Geschenkfabrik.*Stilles/, /Geschenkfabrik.*Missions-Check/, /Rentiere.*Belohnung/]) {
+  for (const where of [/Notruf.*Briefing/, /Geschenkfabrik.*Inventur/, /Geschenkfabrik.*Missions-Check/, /Rentiere.*Belohnung/]) {
     await nextUntil(consolePage, where);
     await beamer.waitForTimeout(1200); // let animations settle
     const results = await new AxeBuilder({ page: beamer as never }).withRules(['color-contrast']).analyze();

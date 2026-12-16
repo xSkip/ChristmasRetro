@@ -75,24 +75,27 @@ export const STATIONS: Station[] = [
     story:
       'Alle Elfen sind beschäftigt, aber kaum ein Geschenk wird fertig. Überall liegt angefangene Arbeit herum. Schaut auf euren letzten Sprint!',
     moderation:
-      '„Fünf Minuten, jeder für sich, ein Gedanke pro Zettel. Gelb = fertige Geschenke, Pink = unfertige Spielsachen, Grün = überlastete Elfen.“ Engpass-Frage: „Wenn ihr eine Sache aus der Werkstatt räumen dürftet, damit mehr Geschenke fertig werden: Was wäre das?“',
+      'Inventur im Plenum: Das Team ruft rein, du schreibst mit und klebst. Bei unfertigen Spielsachen immer nachfragen: „Woran hing es?“ Danach still: Jede Person schreibt mindestens einen Zettel zu überlasteten Elfen. Engpass-Frage: „Wenn ihr eine Sache aus der Werkstatt räumen dürftet, damit mehr Geschenke fertig werden: Was wäre das?“',
     tips: [
       'Schuldzuweisung → „Lasst uns das als Werkstatt-Problem formulieren: Wo bleibt die Arbeit liegen?“',
-      'Nur Gelb (alles super) → „Was hat am meisten Energie gekostet?“',
+      'Nur Ticketnummern → „Und woran hing es?“ Erst der Grund kommt auf den Zettel.',
+      'Nur fertige Geschenke (alles super) → „Was hat am meisten Energie gekostet?“',
+      'Wenige reden → gezielt fragen: „Was ist bei dir liegen geblieben?“',
     ],
     steps: [
       {
-        id: 'write',
-        title: 'Stilles Schreiben',
-        minutes: 5,
-        prompt: '🎁 Gelb: Was haben wir erfolgreich geliefert?\n🧸 Pink: Was haben wir begonnen, aber nicht abgeschlossen?\n🔥 Grün: Wo hatten wir zu viel parallele Arbeit oder Stress?',
+        id: 'inventory',
+        title: 'Werkstatt-Inventur',
+        minutes: 4,
+        prompt: '🎁 Fertige Geschenke: Was haben wir geliefert?\n🧸 Unfertige Spielsachen: Was ist liegen geblieben – und woran hing es?\nRuft rein, die Moderation schreibt mit.',
       },
-      { id: 'cluster', title: 'Vorstellen & Clustern', minutes: 6, prompt: 'Reihum vorstellen und an der Wand clustern' },
+      { id: 'write', title: 'Stilles Schreiben', minutes: 3, prompt: '🔥 Überlastete Elfen: Wo hattest du zu viel parallel oder Stress?\nJede Person schreibt mindestens einen Zettel.' },
+      { id: 'cluster', title: 'Vorstellen & Clustern', minutes: 4, prompt: 'Kurz vorstellen und zu den Geschenken und Spielsachen an die Wand hängen' },
       { id: 'bottleneck', title: 'Größter Engpass', minutes: 2, prompt: 'Was ist unser größter Engpass? Ein Satz: Wo bleibt die Arbeit liegen?' },
     ],
     keystones: [
-      { id: 'allWrote', label: 'Jede Person hat mindestens ein Post-it geschrieben', points: 50, kind: 'manual', perPerson: true },
-      { id: 'allCategories', label: 'Alle drei Kategorien haben Einträge', points: 30, kind: 'manual', rule: 'Mindestens ein Post-it je Farbe.' },
+      { id: 'allWrote', label: 'Jede Person hat einen Stress-Zettel geschrieben', points: 50, kind: 'manual', perPerson: true, rule: 'Mindestens ein Zettel pro Person zu 🔥 Überlastete Elfen.' },
+      { id: 'whyStuck', label: 'Bei jeder unfertigen Spielsache steht der Grund', points: 30, kind: 'manual', rule: 'Nicht nur Ticketnummer/Titel, sondern der Grund (z. B. „wartete 4 Tage auf Review“).' },
       { id: 'clustered', label: 'Post-its geclustert', points: 30, kind: 'manual', rule: 'Ähnliches hängt sichtbar beieinander.' },
       { id: 'bottleneck', label: 'Größter Engpass in einem Satz formuliert', points: 80, kind: 'manual', rule: 'EIN Satz, beschreibt WO Arbeit hängt, nicht WER schuld ist. ✅ „Stories warten tagelang auf Review.“ ❌ „Max reviewt zu langsam.“' },
       { id: 'example', label: 'Engpass mit konkretem Beispiel belegt', points: 40, kind: 'manual', rule: 'Jemand nennt eine konkrete Situation aus dem Sprint.' },

@@ -34,7 +34,7 @@ for (let i = 0; i < 70; i++) {
   if (w.includes('Secret Santa') && w.includes('Missions-Check')) await c.getByTestId('all-given').click();
   if (w.includes('Finale · Ranking')) { await shot('ranking-teaser'); await c.getByTestId('reveal-ranking').click(); await b.waitForTimeout(2500); }
   await shot(w.replace(/[^\wäöüÄÖÜß]+/g, '-').slice(0, 60));
-  if (w.includes('Geschenkfabrik') && w.includes('Stilles')) await c.screenshot({ path: `${out}/00-console-m1.png` });
+  if (w.includes('Geschenkfabrik') && w.includes("Inventur")) await c.screenshot({ path: `${out}/00-console-m1.png` });
   if (w.includes('Abschluss')) break;
 }
 await browser.close();

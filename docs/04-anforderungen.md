@@ -187,8 +187,8 @@ Einheit 🎁. Werte sind in der Konfiguration änderbar (FA-35). ⏳ = schmelzen
 | | Restzeit-Bonus (10/Min., max. 6 Min.) | ≤ 60 |
 | | Bonusrätsel gelöst (nur bei ≥ 2 Min. Restzeit) | 50 |
 | | Hinweis gekauft (je, max. 2) | −30 |
-| **M1 Geschenkfabrik** | Jede Person hat mindestens ein Post-it geschrieben | 50 |
-| | Alle drei Kategorien haben Einträge | 30 |
+| **M1 Geschenkfabrik** | Jede Person hat einen Stress-Zettel geschrieben | 50 |
+| | Bei jeder unfertigen Spielsache steht der Grund | 30 |
 | | Post-its geclustert | 30 |
 | | Größter Engpass in einem Satz formuliert | 80 |
 | | Engpass mit konkretem Beispiel belegt | 40 |
