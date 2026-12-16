@@ -2,7 +2,7 @@
 
 Gamifizierte Retrospektive für Scrum-Teams (5–8 Personen, 90 Minuten, vor Ort). Die Website begleitet das Team am Beamer durch fünf Missionen, die Moderation steuert sie über eine Konsole am Laptop. Alle Retro-Inhalte bleiben auf Papier; in die Website kommen nur die erreichten Keystones (Punkte).
 
-**Live:** https://xskip.github.io/ChristmasRetro/
+**Live:** https://retro.mariosite.at/
 
 | Fenster | Adresse | Zweck |
 |---|---|---|
@@ -31,7 +31,7 @@ Gamifizierte Retrospektive für Scrum-Teams (5–8 Personen, 90 Minuten, vor Ort
 | Stimme & Effekte | **ElevenLabs** (TTS „Nicholas“, Sound Effects) | Deutsche Weihnachtsmann-Stimme und passende Effekte, als fertige MP3 ausgeliefert. Kein API-Schlüssel in der App. |
 | Unit-Tests | **Vitest 5** + `@vitest/coverage-v8` | Gleiche Konfiguration wie Vite, sehr schnell (< 1 s). Prüft Punkte, Schmelzbonus, Power-up, Secret-Santa-Kette, Zeitplan, Ranking, Undo, Speichern/Import. Abdeckung der Spiellogik ≈ 95 %. |
 | E2E-Tests | **Playwright** + **axe-core** | Spielt echte Retros mit zwei Fenstern durch, prüft u. a. dass keine Geheimnisse am Beamer erscheinen, Neuladen, Offline-Betrieb, keine Anfragen an fremde Domains, Layout ohne Überlauf und Kontrast (Barrierefreiheit). |
-| CI/CD | **GitHub Actions** → **GitHub Pages** | Bei jedem Push: Typprüfung, Unit-Tests, E2E-Tests. Veröffentlicht wird nur, wenn alles grün ist. Hosting ist kostenlos und vom Firmenlaptop aus erreichbar. |
+| CI/CD | **GitHub Actions** → **GitHub Pages** (eigene Domain `retro.mariosite.at`, HTTPS erzwungen) | Bei jedem Push: Typprüfung, Unit-Tests, E2E-Tests. Veröffentlicht wird nur, wenn alles grün ist. Hosting ist kostenlos. HTTPS ist Pflicht, sonst funktionieren Offline-Modus (Service Worker) und Speicherung nicht zuverlässig. |
 
 **Bewusst nicht verwendet:** Backend/Datenbank (nicht nötig, Datenschutz), UI-Komponentenbibliothek (eigener Bilderbuch-Look), CSS-Framework (eine Stylesheet-Datei reicht), Tracking/Analytics.
 

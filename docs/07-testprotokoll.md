@@ -1,6 +1,6 @@
 # Testprotokoll
 
-Stand: 14.12.2026, Version auf https://xskip.github.io/ChristmasRetro/
+Stand: 14.12.2026, Version auf https://retro.mariosite.at/
 
 ## Automatisiert (läuft bei jedem Push, Deploy nur wenn grün)
 
@@ -18,7 +18,8 @@ Stand: 14.12.2026, Version auf https://xskip.github.io/ChristmasRetro/
 
 ## Offen – nur vor Ort prüfbar (Mario)
 
-- [ ] Firmenlaptop: Seite öffnen, einmal komplett laden lassen (danach offline nutzbar).
+- [ ] Firmenlaptop: https://retro.mariosite.at/ erreichbar? (Bisher war nur github.io geprüft, eine neue Domain kann vom Firmen-Proxy anders eingestuft werden.) Einmal komplett laden lassen, danach offline nutzbar.
+- [ ] Falls schon echte Retros auf xskip.github.io gespeichert sind: dort im Admin-Bereich JSON exportieren und auf der neuen Domain importieren.
 - [ ] Erweiterter Bildschirm: Konsole am Laptop, „Beamer öffnen“ → Fenster auf den Beamer ziehen, F für Vollbild.
 - [ ] Ton über Raumlautsprecher: Lautstärke von Stimme und Effekten, ggf. 🔇 in der Konsole.
 - [ ] Lesbarkeit am echten Beamer aus der letzten Reihe.
