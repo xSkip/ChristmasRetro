@@ -115,14 +115,15 @@ export const STATIONS: Station[] = [
     story:
       'Rudolph, Blitzen, Comet und Donner sind frustriert. Ihre Zusammenarbeit funktioniert nicht mehr. Denkt an den Sprint!',
     moderation:
-      '„Jede Person erzählt kurz ein Beispiel.“ Am Ende den gemeinsamen Satz an die Wand schreiben und Daumen-Check machen.',
+      '„Reihum stellt jede Person alle ihre Zettel vor, ein Satz pro Zettel.“ Ähnliches direkt dazuhängen lassen. Am Ende den gemeinsamen Satz an die Wand schreiben und Daumen-Check machen.',
     tips: [
+      'Zu lang → „Ein Satz pro Zettel, Details später beim gemeinsamen Satz.“ Bei 8 Personen sind das ca. 30 Sekunden pro Person.',
       'Daumen runter ist gut! Nachfragen, Satz anpassen. „Ehrlichkeit ist hier wertvoller als 40 Geschenke.“',
       'Wird es persönlich → zurück zur Metapher: „Welches Rentier-Verhalten wollen wir öfter sehen?“',
     ],
     steps: [
       { id: 'reflect', title: 'Stille Reflexion', minutes: 3, prompt: '❤️ Wann haben wir richtig gut zusammengearbeitet?\n🌩️ Wann haben wir uns gegenseitig unnötig das Leben schwer gemacht?' },
-      { id: 'share', title: 'Austausch', minutes: 4, prompt: 'Jede Person erzählt ein Beispiel' },
+      { id: 'share', title: 'Austausch', minutes: 4, prompt: 'Reihum: Jede Person stellt alle ihre Zettel vor – ein Satz pro Zettel – und hängt sie auf.\nÄhnliches einfach dazuhängen: „Bei mir auch …“' },
       { id: 'sentence', title: 'Gemeinsamer Satz', minutes: 2, prompt: 'Unsere Zusammenarbeit wäre noch besser, wenn wir öfter ___ und seltener ___ würden.' },
     ],
     keystones: [
@@ -152,7 +153,7 @@ export const STATIONS: Station[] = [
       'Santa ist NICHT der Product Owner: „Santa steht für alles, was von außen auf uns einprasselt.“',
     ],
     steps: [
-      { id: 'look', title: 'Rückblick & Impuls', minutes: 2, prompt: 'Schaut an die Wand: euer größter Engpass (Mission 1) und euer Satz zur Zusammenarbeit (Mission 2). Was davon soll sich ändern?\nUnd: Was hat uns in diesem Sprint vom Fokus abgebracht?' },
+      { id: 'look', title: 'Rückblick', minutes: 2, prompt: 'Schaut auf die bisherigen Ergebnisse. Was soll sich ändern? Welche Wünsche habt ihr an Santa?' },
       { id: 'wishes', title: 'Wünsche schreiben', minutes: 4, prompt: '„Ich wünsche mir, dass wir …“ – 1 bis 3 Wünsche pro Person' },
       { id: 'cluster', title: 'Vorlesen & Clustern', minutes: 3, prompt: 'Vorlesen, Doppelte zusammenlegen' },
       { id: 'vote', title: 'Schlitten beladen', minutes: 2, prompt: 'Dot-Voting: 3 Punkte pro Person. Die Top 3 kommen auf den Schlitten!' },
@@ -224,16 +225,29 @@ export const STATIONS: Station[] = [
     story:
       'Santa fragt: „Was macht ihr künftig anders, damit Weihnachten nicht wieder in Gefahr ist?“ Nehmt EINEN Wunsch vom Schlitten und macht daraus ein Experiment für die nächsten zwei Sprints. Lieber ein kleiner, überprüfbarer Schritt als zehn gute Vorsätze!',
     moderation:
-      'Christmas Promise an der Wand: Problem · Verbesserung · Experiment · Erfolgskriterium · Verantwortlich · Review-Termin. Diese Mission wird NIE gekürzt.',
+      'Ganzes Team gemeinsam vor dem Christmas Promise (Flipchart): Problem · Ziel · Experiment · Erfolg · Verantwortlich · Review-Termin. Ein Teammitglied schreibt mit, du stellst die Fragen. Diese Mission wird NIE gekürzt.',
     tips: [
       'Zu groß → „Was wäre die kleinste Version, die wir nächste Woche ausprobieren können?“',
       'Nicht messbar → „Woran würdet ihr in zwei Sprints merken, dass es besser ist?“',
       'Weihnachtsferien: „Start nächste Woche“ = erster Arbeitstag nach den Ferien.',
     ],
     steps: [
-      { id: 'choose', title: 'Wunsch auswählen', minutes: 4, prompt: 'Welchen Wunsch vom Schlitten machen wir wahr?' },
-      { id: 'experiment', title: 'Experiment definieren', minutes: 8, prompt: 'Problem · Verbesserung · Experiment · Woran erkennen wir Erfolg?' },
-      { id: 'owner', title: 'Verantwortung & Termin', minutes: 2, prompt: 'Wer achtet auf die Umsetzung? Wann schauen wir wieder drauf?' },
+      { id: 'choose', title: 'Wunsch auswählen', minutes: 4, prompt: 'Welchen Wunsch vom Schlitten machen wir wahr?\nJede Person: 1 Punkt auf einen der drei Wünsche. Dann Daumen-Check.' },
+      {
+        id: 'problem',
+        title: 'Problem & Ziel',
+        minutes: 3,
+        prompt: 'Gemeinsam am Christmas Promise – eine Person schreibt mit.\n❓ Problem: Was genau läuft heute schief?\n🎯 Ziel: Wie sähe es gut aus?',
+        example: '„Stories warten tagelang auf Review.“ → „Reviews passieren am selben Tag.“',
+      },
+      {
+        id: 'experiment',
+        title: 'Experiment & Erfolg',
+        minutes: 5,
+        prompt: '🧪 Experiment: Was tun wir ab nächster Woche konkret anders? „Wir …“\n📏 Erfolg: Woran sehen wir in zwei Sprints, dass es wirkt?',
+        example: '„Nach dem Daily schauen wir zuerst offene Reviews an.“ → „Keine Story wartet länger als einen Tag auf Review.“',
+      },
+      { id: 'owner', title: 'Verantwortung & Termin', minutes: 2, prompt: 'Wer achtet auf die Umsetzung? Wann schauen wir wieder drauf?\nDann Daumen-Check: Können alle damit leben?' },
     ],
     keystones: [
       { id: 'problem', label: 'Problem beschrieben', points: 30, kind: 'manual', rule: 'Feld ausgefüllt, bezieht sich auf M1–M3.' },

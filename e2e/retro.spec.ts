@@ -261,3 +261,26 @@ test('projector text has sufficient contrast (NFA-01)', async ({ context }) => {
     expect(results.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')))).toEqual([]);
   }
 });
+
+test('riddle cards stay above the station map (no overflow)', async ({ context }) => {
+  const c = await openConsole(context);
+  c.on('dialog', (d) => d.accept());
+  await createRun(c);
+  const b = await openBeamer(context);
+  await nextUntil(c, /Krimi.*Ja\/Nein/);
+  const mapTop = async () => (await b.getByTestId('map').boundingBox())?.y ?? 970;
+  const cardsBottom = async () => Math.max(...(await b.locator('.riddle-card').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().bottom))));
+  // worst case 1: two hints + revealed solution
+  await c.getByTestId('buy-hint').click();
+  await c.getByTestId('buy-hint').click();
+  await c.getByTestId('riddle-reveal').click();
+  await expect(b.getByTestId('solution')).toBeVisible();
+  expect(await cardsBottom()).toBeLessThanOrEqual(await mapTop());
+  // worst case 2: solved with hints + bonus riddle revealed
+  await c.getByTestId('undo').click();
+  await c.getByTestId('riddle-solved').click();
+  await c.getByTestId('start-bonus').click();
+  await c.getByTestId('bonus-reveal').click();
+  await expect(b.getByTestId('bonus-solution')).toBeVisible();
+  expect(await cardsBottom()).toBeLessThanOrEqual(await mapTop());
+});

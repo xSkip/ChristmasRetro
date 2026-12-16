@@ -8,6 +8,8 @@ export interface Step {
   minutes: number;
   /** Shown big on the projector during this step. */
   prompt?: string;
+  /** Optional smaller example line below the prompt. */
+  example?: string;
 }
 
 export interface Keystone {

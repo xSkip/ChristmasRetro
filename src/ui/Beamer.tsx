@@ -155,6 +155,7 @@ function Work({ state, run, station, now }: { state: AppState; run: RunState; st
       <div class="panel prompt" data-testid="prompt">
         <h2>{step.title}</h2>
         <p class="prompt-text">{step.prompt}</p>
+        {step.example && <p class="prompt-example" data-testid="prompt-example">💡 Beispiel: {step.example}</p>}
       </div>
     );
   return (
@@ -231,10 +232,10 @@ function RiddleWork({ state, run, remaining }: { state: AppState; run: RunState;
   const qRemaining = qStep ? remaining : questionStepMs();
   return (
     <div class={`riddle ${r.bonusActive ? 'with-bonus' : ''}`} data-testid="riddle">
-      <div class="panel riddle-card">
+      <div class={`panel riddle-card ${r.hintsBought > 0 && (r.solved || r.revealed) ? 'dense' : ''}`}>
         <h2>🔍 {RIDDLE.title}</h2>
-        <p class="riddle-text">{RIDDLE.text}</p>
-        {r.hintsBought > 0 && (
+        {!r.bonusActive && <p class="riddle-text">{RIDDLE.text}</p>}
+        {r.hintsBought > 0 && !r.bonusActive && (
           <ul class="hints" data-testid="hints">
             {RIDDLE.hints.slice(0, r.hintsBought).map((h, i) => (
               <li key={i}>💡 Hinweis {i + 1}: {h}</li>

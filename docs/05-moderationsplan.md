@@ -206,7 +206,7 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 
 **Ablauf:**
 1. Briefing, dann stille Reflexion zu beiden Fragen. **(3 Min.)**
-2. Austausch: Jede Person erzählt kurz ein Beispiel. **(4 Min.)**
+2. **Austausch:** Reihum stellt jede Person **alle** ihre Zettel vor, ein Satz pro Zettel, und hängt sie auf. Ähnliches direkt dazuhängen („Bei mir auch …“). Bei 8 Personen sind das ca. 30 Sek. pro Person. **(4 Min.)**
 3. Gemeinsamen Satz bilden und auf die Wand schreiben, **Daumen-Check**. **(2 Min.)**
 4. Missions-Check. **(1 Min.)**
 
@@ -237,7 +237,7 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 **Ziel:** Verbesserungsideen aus allem sammeln und auf drei priorisieren.
 
 **Ablauf:**
-1. **Rückblick & Impuls:** Engpass (M1) und Satz zur Zusammenarbeit (M2) von der Wand vorlesen: „Was davon soll sich ändern?“ Dann der Anstoß: „Was hat uns in diesem Sprint vom Fokus abgebracht?“ Nur erinnern, keine Diskussion. **(2 Min.)**
+1. **Rückblick:** „Schaut auf die bisherigen Ergebnisse. Was soll sich ändern? Welche Wünsche habt ihr an Santa?“ Auf Engpass (M1) und Satz (M2) an der Wand zeigen. Nur erinnern, keine Diskussion. **(2 Min.)**
 2. **Wünsche schreiben:** 1–3 pro Person, Format „Ich wünsche mir, dass wir …“. **(4 Min.)**
 3. Vorlesen, Doppelte zusammenlegen. **(3 Min.)**
 4. **Schlitten beladen:** Dot-Voting mit 3 Punkten pro Person, Top 3 markieren. **(2 Min.)**
@@ -319,10 +319,15 @@ Beispielantworten (Rudolph): „Kurz im Daily vorstellen, PO entscheidet“ · �
 **Ziel:** **Ein** überprüfbares Experiment mit Verantwortung und Review-Termin.
 
 **Ablauf:**
-1. **Auswahl:** Aus den Top 3 vom Schlitten einen Wunsch wählen (Dot-Voting mit 1 Punkt oder Handzeichen, dann Konsenscheck). **(4 Min.)**
-2. **Experiment definieren** auf der Christmas-Promise-Vorlage an der Wand. **(8 Min.)**
-3. Verantwortliche Person und Review-Termin festlegen. **(2 Min.)**
-4. Missions-Check (Power-up ×1,5!). **(1 Min.)**
+**Modus:** Das ganze Team steht gemeinsam vor dem Christmas Promise (Flipchart mit den sechs Feldern). **Ein Teammitglied schreibt mit**, du stellst die Fragen und achtest auf die Zeit. So gehört das Versprechen dem Team.
+
+1. **Wunsch auswählen:** Jede Person klebt 1 Punkt auf einen der drei Wünsche vom Schlitten. Gewinner per Daumen-Check bestätigen. **(4 Min.)**
+2. **Problem & Ziel** ausfüllen: „Was genau läuft heute schief?“ und „Wie sähe es gut aus?“ **(3 Min.)**
+   - Beispiel: „Stories warten tagelang auf Review.“ → „Reviews passieren am selben Tag.“
+3. **Experiment & Erfolg** ausfüllen: „Was tun wir ab nächster Woche konkret anders? Wir …“ und „Woran sehen wir in zwei Sprints, dass es wirkt?“ **(5 Min.)**
+   - Beispiel: „Nach dem Daily schauen wir zuerst offene Reviews an.“ → „Keine Story wartet länger als einen Tag auf Review.“
+4. **Verantwortung & Termin:** Wer achtet auf die Umsetzung, wann schauen wir wieder drauf? Abschließend Daumen-Check. **(2 Min.)**
+5. Missions-Check (Power-up ×1,5!). **(1 Min.)**
 
 **Moderationstext:**
 > „Santa fragt: ‚Was macht ihr künftig anders, damit Weihnachten nicht wieder in Gefahr ist?‘
@@ -330,7 +335,7 @@ Beispielantworten (Rudolph): „Kurz im Daily vorstellen, PO entscheidet“ · �
 
 **Christmas Promise (Wand):**
 - Beobachtetes Problem: …
-- Gewünschte Verbesserung: …
+- Ziel (gewünschte Verbesserung): …
 - Experiment für die nächsten zwei Sprints: …
 - Woran erkennen wir Erfolg? …
 - Wer achtet auf die Umsetzung? …

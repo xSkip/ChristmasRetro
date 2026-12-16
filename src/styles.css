@@ -98,6 +98,7 @@ h2 { font-size: 48px; }
 .work-main { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
 .work-head { display: flex; justify-content: space-between; align-items: center; }
 .work-head h1 { margin: 0; font-family: var(--serif); color: var(--gold); text-shadow: 0 3px 8px #000; }
+.prompt-example { font-size: 30px; color: var(--gold); margin: 24px 0 0; white-space: pre-line; }
 .prompt-text { font-size: 54px; line-height: 1.35; white-space: pre-line; margin: 0; font-family: var(--serif); }
 .work-side { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }
 .steps { background: var(--panel); border: 2px solid var(--gold); border-radius: 20px; padding: 20px 20px 20px 60px; margin: 0; font-size: 28px; }
@@ -141,11 +142,14 @@ h2 { font-size: 48px; }
 .riddle-side { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 20px; }
 .riddle-text { font-family: var(--serif); font-size: 50px; line-height: 1.35; margin: 0; }
 .riddle-card.bonus { border-color: #ffd54a; }
-.riddle.with-bonus { grid-template-columns: 1fr 1fr 300px; }
+.riddle-card.dense .riddle-text { font-size: 40px; }
+.riddle-card.dense .hints, .riddle-card.dense .solution { font-size: 28px; }
+.riddle.with-bonus { grid-template-columns: 1fr 1.6fr 260px; align-items: start; }
 .riddle.with-bonus .riddle-card { grid-column: auto; grid-row: 1; }
 .riddle.with-bonus .riddle-side { grid-column: 3; grid-row: 1; }
-.riddle.with-bonus .riddle-text { font-size: 36px; }
-.riddle.with-bonus .solution, .riddle.with-bonus .hints { font-size: 26px; }
+.riddle.with-bonus .riddle-text { font-size: 34px; }
+.riddle.with-bonus .note { font-size: 26px; margin: 12px 0; }
+.riddle.with-bonus .solution, .riddle.with-bonus .hints { font-size: 28px; }
 .riddle.with-bonus .riddle-card h2 { font-size: 38px; }
 .riddle.with-bonus .timer-big { font-size: 96px; }
 .hints { font-size: 34px; color: #ffe9a8; padding-left: 0; list-style: none; }
