@@ -74,7 +74,7 @@ describe('station scores', () => {
   it('computes a live timebox bonus from the station clock while not frozen', () => {
     const r = run();
     r.stationClocks.m2 = { running: true, startedAt: 0, accMs: 0 };
-    const box = timeboxMs(stationById('m2'));
+    const box = timeboxMs(stationById('m2'), r.elves.length, S);
     expect(scoreStation(r, stationById('m2'), S, box).items.find((i) => i.keystone.id === 'timebox')!.points).toBe(40);
     expect(scoreStation(r, stationById('m2'), S, box + MIN).items.find((i) => i.keystone.id === 'timebox')!.points).toBe(20);
   });
@@ -181,26 +181,27 @@ describe('totals, streak, badges, title', () => {
 
 describe('sun progress and remaining mission time', () => {
   it('follows the mission clock and freezes in the check', () => {
-    const g = new Game().newRun().do({ type: 'START' }).goTo('m2', 'work');
-    const m2 = stationById('m2'); // 9 min timebox
+    const g = new Game().newRun('Team', ELVES.slice(0, 4)).do({ type: 'START' }).goTo('m2', 'work');
+    const m2 = stationById('m2'); // 9 min timebox for up to 4 people
+    const S0 = g.state.settings;
     expect(timeboxMs(m2)).toBe(9 * MIN);
-    expect(timeboxProgress(g.run, m2, g.now)).toBe(0);
-    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(9 * MIN);
+    expect(timeboxProgress(g.run, m2, S0, g.now)).toBe(0);
+    expect(timeboxRemainingMs(g.run, m2, S0, g.now)).toBe(9 * MIN);
     g.wait(3 * MIN);
-    expect(timeboxProgress(g.run, m2, g.now)).toBeCloseTo(1 / 3);
-    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(6 * MIN);
+    expect(timeboxProgress(g.run, m2, S0, g.now)).toBeCloseTo(1 / 3);
+    expect(timeboxRemainingMs(g.run, m2, S0, g.now)).toBe(6 * MIN);
     g.wait(7 * MIN);
-    expect(timeboxProgress(g.run, m2, g.now)).toBe(1);
-    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(-1 * MIN);
+    expect(timeboxProgress(g.run, m2, S0, g.now)).toBe(1);
+    expect(timeboxRemainingMs(g.run, m2, S0, g.now)).toBe(-1 * MIN);
     g.goTo('m2', 'check');
-    const frozen = timeboxRemainingMs(g.run, m2, g.now);
+    const frozen = timeboxRemainingMs(g.run, m2, S0, g.now);
     g.wait(5 * MIN);
-    expect(timeboxRemainingMs(g.run, m2, g.now)).toBe(frozen);
+    expect(timeboxRemainingMs(g.run, m2, S0, g.now)).toBe(frozen);
   });
 
   it('is zero before a mission has started', () => {
     const run = newRun('r', 'Team', ELVES, false, 0);
-    expect(timeboxProgress(run, stationById('m1'), 0)).toBe(0);
-    expect(timeboxRemainingMs(run, stationById('m1'), 0)).toBe(13 * MIN);
+    expect(timeboxProgress(run, stationById('m1'), S, 0)).toBe(0);
+    expect(timeboxRemainingMs(run, stationById('m1'), S, 0)).toBe(14 * MIN); // 5 people: +30 s on 2 round-robin steps
   });
 });

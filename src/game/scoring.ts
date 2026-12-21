@@ -1,8 +1,10 @@
 import { BADGES, DEFAULT_TITLE, HINT_COST, STATIONS, TITLE_PRIORITY } from '../content/content';
 import { elapsed } from './clock';
-import type { Keystone, RunState, Settings, Station } from './types';
+import type { Keystone, RunState, Settings, Station, Step } from './types';
 
 export const MINUTE = 60_000;
+/** Round-robin steps are sized for this many people; larger teams get extra time. */
+export const BASE_TEAM_SIZE = 4;
 
 export function stationById(id: string): Station {
   const s = STATIONS.find((st) => st.id === id);
@@ -10,9 +12,15 @@ export function stationById(id: string): Station {
   return s;
 }
 
-/** Work timebox of a station = sum of its work steps. */
-export function timeboxMs(station: Station): number {
-  return station.steps.reduce((sum, st) => sum + st.minutes, 0) * MINUTE;
+/** Effective step length: round-robin steps grow with team size above BASE_TEAM_SIZE. */
+export function stepMs(step: Step, teamSize: number, settings: Pick<Settings, 'extraSecondsPerPerson'>): number {
+  const extra = step.scalesWithTeam ? Math.max(0, teamSize - BASE_TEAM_SIZE) * (settings.extraSecondsPerPerson ?? 0) * 1000 : 0;
+  return step.minutes * MINUTE + extra;
+}
+
+/** Work timebox of a station = sum of its (team-size adjusted) work steps. */
+export function timeboxMs(station: Station, teamSize = 0, settings: Pick<Settings, 'extraSecondsPerPerson'> = { extraSecondsPerPerson: 0 }): number {
+  return station.steps.reduce((sum, st) => sum + stepMs(st, teamSize, settings), 0);
 }
 
 export function roundTo5(n: number): number {
@@ -34,21 +42,21 @@ export function timeboxBonus(run: RunState, station: Station, settings: Settings
   if (station.id in run.timebox) return run.timebox[station.id];
   const clock = run.stationClocks[station.id];
   if (!clock) return 0; // not played yet: nothing earned
-  return meltBonus(ks.points, elapsed(clock, now), timeboxMs(station), settings.meltMinutes * MINUTE);
+  return meltBonus(ks.points, elapsed(clock, now), timeboxMs(station, run.elves.length, settings), settings.meltMinutes * MINUTE);
 }
 
 /** Share of the mission timebox used so far (0..1, capped). 0 if the mission has not started. */
-export function timeboxProgress(run: RunState, station: Station, now: number): number {
+export function timeboxProgress(run: RunState, station: Station, settings: Settings, now: number): number {
   const clock = run.stationClocks[station.id];
-  const total = timeboxMs(station);
+  const total = timeboxMs(station, run.elves.length, settings);
   if (!clock || total <= 0) return 0;
   return Math.min(1, elapsed(clock, now) / total);
 }
 
 /** Time left in the mission timebox before the snowman starts to melt (negative = overrun). */
-export function timeboxRemainingMs(run: RunState, station: Station, now: number): number {
+export function timeboxRemainingMs(run: RunState, station: Station, settings: Settings, now: number): number {
   const clock = run.stationClocks[station.id];
-  return timeboxMs(station) - (clock ? elapsed(clock, now) : 0);
+  return timeboxMs(station, run.elves.length, settings) - (clock ? elapsed(clock, now) : 0);
 }
 
 export function questionStepMs(): number {

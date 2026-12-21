@@ -10,6 +10,8 @@ export interface Step {
   prompt?: string;
   /** Optional smaller example line below the prompt. */
   example?: string;
+  /** Round-robin step: gets extra time per person above BASE_TEAM_SIZE. */
+  scalesWithTeam?: boolean;
 }
 
 export interface Keystone {
@@ -91,6 +93,8 @@ export interface RunState {
   phase: Phase;
   stepIndex: number;
   stepClock: Clock;
+  /** Paused step clocks by "stationId:stepId", so going back resumes a step instead of restarting it. */
+  stepClocks?: Record<string, Clock>;
   /** Work clock per station id (pauses excluded), kept when leaving a station. */
   stationClocks: Record<string, Clock>;
   stationEnteredAt: Record<string, number>;
@@ -106,6 +110,12 @@ export interface RunState {
   finishedAt: number | null;
 }
 
+export interface Correction {
+  points: number;
+  reason: string;
+  at: number;
+}
+
 export interface HistoryEntry {
   id: string;
   teamName: string;
@@ -117,6 +127,8 @@ export interface HistoryEntry {
   finishedAt: number;
   isTrial: boolean;
   followUpDone: boolean;
+  /** Manual facilitator corrections (± points with reason). */
+  corrections?: Correction[];
 }
 
 export interface Settings {
@@ -126,6 +138,8 @@ export interface Settings {
   meltMinutes: number;
   bonusRiddleThresholdMinutes: number;
   followUpBonus: number;
+  /** Extra seconds per person above BASE_TEAM_SIZE for round-robin steps (0 = off). */
+  extraSecondsPerPerson: number;
 }
 
 export interface AppState {

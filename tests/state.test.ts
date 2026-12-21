@@ -3,7 +3,7 @@ import { STATIONS } from '../src/content/content';
 import { elapsed } from '../src/game/clock';
 import { rescueMeter, scoreRun } from '../src/game/scoring';
 import { bonusRiddleAvailable, UNDO_LIMIT } from '../src/game/state';
-import { Game, MIN } from './helpers';
+import { ELVES, Game, MIN } from './helpers';
 
 describe('run lifecycle and navigation', () => {
   it('creates a run that waits for the start', () => {
@@ -67,7 +67,7 @@ describe('run lifecycle and navigation', () => {
 
 describe('timers and timebox (FA-40..45)', () => {
   it('starts the work clock automatically and freezes the bonus at the check', () => {
-    const g = new Game().newRun().do({ type: 'START' }).goTo('m1', 'work');
+    const g = new Game().newRun('Team Rudolph', ELVES.slice(0, 4)).do({ type: 'START' }).goTo('m1', 'work');
     expect(g.run.stationClocks.m1.running).toBe(true);
     g.wait(13 * MIN + 30_000).goTo('m1', 'check');
     expect(g.run.timebox.m1).toBe(30);
@@ -293,8 +293,75 @@ describe('undo (FA-22)', () => {
 
 describe('settings', () => {
   it('melt time setting changes the bonus', () => {
-    const g = new Game().do({ type: 'UPDATE_SETTINGS', patch: { meltMinutes: 4 } }).newRun().do({ type: 'START' });
+    const g = new Game().do({ type: 'UPDATE_SETTINGS', patch: { meltMinutes: 4 } }).newRun('Team Rudolph', ELVES.slice(0, 4)).do({ type: 'START' });
     g.goTo('m1', 'work').wait(14 * MIN).goTo('m1', 'check');
     expect(g.run.timebox.m1).toBe(30); // 1 of 4 minutes melted
+  });
+});
+
+describe('step clocks survive navigation (riddle back-step fix)', () => {
+  const toQuestions = () => new Game().newRun().do({ type: 'START' }).goTo('riddle', 'work').do({ type: 'NEXT' });
+
+  it('going back and forth resumes the question clock instead of restarting it', () => {
+    const g = toQuestions().wait(2 * MIN).do({ type: 'PREV' }).wait(30_000).do({ type: 'NEXT' }, { type: 'TOGGLE_TIMER' }).wait(MIN);
+    expect(elapsed(g.run.stepClock, g.now)).toBe(3 * MIN);
+    g.do({ type: 'RIDDLE_SOLVED' });
+    expect(g.run.riddle.remainingAtSolveMs).toBe(3 * MIN);
+  });
+
+  it('solving in the check counts the real remaining question time', () => {
+    const g = toQuestions().wait(4 * MIN).goTo('riddle', 'check').wait(5 * MIN).do({ type: 'RIDDLE_SOLVED' });
+    expect(g.run.riddle.solved).toBe(true);
+    expect(g.run.riddle.remainingAtSolveMs).toBe(2 * MIN);
+  });
+
+  it('old saved runs without step clocks still work', () => {
+    const g = toQuestions();
+    delete g.state.current!.stepClocks;
+    g.wait(MIN).do({ type: 'PREV' }, { type: 'NEXT' });
+    expect(g.run.stepClocks?.['riddle:questions']).toBeTruthy();
+  });
+});
+
+describe('admin corrections', () => {
+  const finished = () => {
+    const g = new Game().newRun().do({ type: 'START' }).goTo('finale', 'work');
+    while (g.run.finishedAt === null) g.do({ type: 'NEXT' });
+    return g;
+  };
+
+  it('adds and removes ± corrections with reason; they survive later run updates', () => {
+    const g = finished();
+    const base = g.state.history[0].total;
+    g.do({ type: 'ADD_CORRECTION', id: 'run-1', points: -60, reason: 'Rätsel irrtümlich gewertet' });
+    expect(g.state.history[0].corrections).toEqual([{ points: -60, reason: 'Rätsel irrtümlich gewertet', at: g.now }]);
+    g.do({ type: 'NEXT' }); // run keeps syncing into the history
+    expect(g.state.history[0].corrections?.length).toBe(1);
+    expect(g.state.history[0].total).toBe(base);
+    g.do({ type: 'REMOVE_CORRECTION', id: 'run-1', index: 0 });
+    expect(g.state.history[0].corrections).toEqual([]);
+  });
+
+  it('ignores zero or invalid corrections', () => {
+    const g = finished();
+    g.do({ type: 'ADD_CORRECTION', id: 'run-1', points: 0, reason: 'x' }, { type: 'ADD_CORRECTION', id: 'run-1', points: Number.NaN, reason: 'x' });
+    expect(g.state.history[0].corrections).toBeUndefined();
+  });
+});
+
+describe('team-size adjusted timeboxes', () => {
+  it('larger teams get +30 s per person above 4 on round-robin steps', () => {
+    const eight = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+    const g = new Game().newRun('Big', eight).do({ type: 'START' }).goTo('m1', 'work');
+    // m1: 13 min + 2 round-robin steps × 4 extra people × 30 s = 17 min
+    g.wait(17 * MIN).goTo('m1', 'check');
+    expect(g.run.timebox.m1).toBe(40);
+  });
+
+  it('can be switched off in the settings', () => {
+    const eight = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+    const g = new Game().do({ type: 'UPDATE_SETTINGS', patch: { extraSecondsPerPerson: 0 } }).newRun('Big', eight).do({ type: 'START' });
+    g.goTo('m1', 'work').wait(14 * MIN).goTo('m1', 'check');
+    expect(g.run.timebox.m1).toBe(20);
   });
 });

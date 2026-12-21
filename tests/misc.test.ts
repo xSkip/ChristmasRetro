@@ -162,3 +162,14 @@ describe('names and formatting', () => {
     expect(formatMs(-30_000)).toBe('−0:30');
   });
 });
+
+describe('ranking with corrections', () => {
+  it('adds corrections to the ranking points', async () => {
+    const { rankEntries } = await import('../src/game/ranking');
+    const e = (id: string, total: number, corrections?: { points: number; reason: string; at: number }[]) => ({
+      id, teamName: id, elves: [], title: '', badges: [], total, stationTotals: {}, finishedAt: 1, isTrial: false, followUpDone: false, corrections,
+    });
+    const r = rankEntries([e('a', 1000), e('b', 1050, [{ points: -60, reason: 'Korrektur', at: 1 }])], 150);
+    expect(r.map((x) => [x.entry.id, x.points])).toEqual([['a', 1000], ['b', 990]]);
+  });
+});

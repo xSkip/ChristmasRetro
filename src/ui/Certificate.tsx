@@ -1,5 +1,6 @@
 import { BADGES } from '../content/content';
 import { loadState } from '../game/storage';
+import { entryPoints } from '../game/ranking';
 
 /** Printable A4 landscape certificate (FA-106). Saved as PDF via the print dialog. */
 export function Certificate({ id }: { id: string }) {
@@ -21,7 +22,7 @@ export function Certificate({ id }: { id: string }) {
           <p class="cert-sub">Hiermit bestätigt der Nordpol: Weihnachten wurde gerettet von</p>
           <h2>{e.teamName}</h2>
           <p class="cert-title">
-            „{e.title}“ · {(e.total + (e.followUpDone ? state.settings.followUpBonus : 0)).toLocaleString('de-AT')} Geschenke gerettet
+            „{e.title}“ · {entryPoints(e, state.settings.followUpBonus).toLocaleString('de-AT')} Geschenke gerettet
           </p>
           <p class="cert-badges">
             {e.badges.map((b) => `${BADGES[b]?.emoji ?? ''} ${BADGES[b]?.name ?? b}`).join('  ·  ')}

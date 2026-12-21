@@ -9,6 +9,8 @@
 | **Grundlagen** | [`01b-verfeinerung.md`](01b-verfeinerung.md), [`04-anforderungen.md`](04-anforderungen.md) |
 
 > Die Zeiten und Keystones hier sind die Vorlage für die Konfiguration der Website. Ändert sich etwas, wird es hier **und** in der Konfiguration angepasst.
+>
+> **Teamgröße:** Die Reihum-Schritte (M1 Inventur, M1 Vorstellen & Clustern, M2 Austausch, M3 Vorlesen & Clustern) verlängern sich automatisch um 30 Sek. pro Person über 4 (im Admin-Bereich einstellbar). Ein Team mit 8 Personen hat dadurch in M1 4 Min., in M2 und M3 je 2 Min. mehr Timebox. Die Website zeigt die verlängerten Zeiten an.
 
 ---
 
@@ -207,7 +209,7 @@ Aufbau je Station: **Ziel** · **Ablauf** · **Moderationstext** (zum Vorlesen o
 
 **Ablauf:**
 1. Briefing, dann stille Reflexion zu beiden Fragen. **(3 Min.)**
-2. **Austausch:** Reihum stellt jede Person **alle** ihre Zettel vor, ein Satz pro Zettel, und hängt sie auf. Ähnliches direkt dazuhängen („Bei mir auch …“). Bei 8 Personen sind das ca. 30 Sek. pro Person. **(4 Min.)**
+2. **Austausch:** Reihum stellt jede Person **alle** ihre Zettel vor, ein Satz pro Zettel, und hängt sie auf. Ähnliches direkt dazuhängen („Bei mir auch …“). **(4 Min. + 30 Sek. pro Person über 4)**
 3. Gemeinsamen Satz bilden und auf die Wand schreiben, **Daumen-Check**. **(2 Min.)**
 4. Missions-Check. **(1 Min.)**
 

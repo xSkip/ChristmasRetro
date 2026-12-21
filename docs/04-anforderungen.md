@@ -88,11 +88,13 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | ID | Anforderung | Prio | Akzeptanzkriterium |
 |---|---|:-:|---|
 | FA-40 | Jeder Arbeitsschritt hat einen Timer (Start/Pause/Reset), groß in der Beamer-Ansicht. | M | – |
+| FA-40a | Zurück und wieder vor setzt den Timer eines Schritts **nicht** zurück: Der Schritt läuft mit der bisher verbrauchten Zeit weiter (Reset bleibt manuell möglich). | M | Rätselfragen 2 Min., zurück, wieder vor, 1 Min. → Countdown zeigt 3:00 Restzeit. |
 | FA-41 | Akustisches Signal 30 Sekunden vor Ende und bei Ablauf | S | Abschaltbar über Ton aus. |
 | FA-42 | Pro Mission gibt es einen **Timebox-Bonus**, dargestellt als **Schneemann**. Die Timebox einer Mission ist die Summe ihrer Arbeitsschritte. | M | – |
 | FA-43 | Nach Ablauf der Missions-Timebox **schmilzt** der Bonus linear über eine einstellbare Dauer (Standard 2 Min.) auf 0. | M | Nach 1 Min. Überzug sind noch 50 % übrig (auf 5 gerundet). Die Animation zeigt den Schneemann schmelzen. Während der Mission kommt am Beamer eine Sonne hinter einer Wolke hervor (statt einer Missions-Uhr); ganz draußen = Timebox vorbei. Die Konsole zeigt die Restzeit bis Schmelzbeginn als Zahl. |
 | FA-44 | Der Bonus wird beim Wechsel in den Missions-Check eingefroren und dort automatisch als Keystone angezeigt. | M | Der Moderator kann ihn nicht manuell setzen. |
 | FA-45 | Pausierte Timer zählen nicht als Überzug. | M | – |
+| FA-46 | **Timebox nach Teamgröße:** Reihum-Schritte (M1 Inventur, M1 Vorstellen & Clustern, M2 Austausch, M3 Vorlesen & Clustern) bekommen pro Person über 4 zusätzliche Zeit (Standard 30 Sek., im Admin-Bereich einstellbar, 0 = aus). Schritt-Countdown, Schrittliste, Sonne und Schneemann rechnen mit der verlängerten Zeit. | S | 8 Personen → M1-Timebox 17 statt 13 Min. Kleinere Teams bekommen keinen Abzug. |
 
 ### 4.6 Station „Notruf vom Nordpol“
 
@@ -111,6 +113,7 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | FA-62 | **Hinweis kaufen:** max. 2 Hinweise, je −30 🎁. Der gekaufte Hinweis erscheint am Beamer. | M | Kosten werden vor dem Kauf am Beamer angezeigt. |
 | FA-63 | **Gelöst** oder **Aufgeben/Zeit abgelaufen** → Auflösung mit Animation am Beamer | M | – |
 | FA-64 | Restzeit-Bonus: 10 🎁 pro volle verbleibende Minute, nur wenn gelöst. Wird beim Lösen von Rätsel 1 **eingefroren**. | M | Gelöst bei 3:40 Restzeit → 30 🎁 |
+| FA-64a | „Gelöst“ bzw. „Auflösen“ ist auch im Missions-Check noch möglich (falls vergessen). Gezählt wird die echte Restzeit der Fragerunde, nicht die volle Zeit. | M | – |
 | FA-65 | **Bonusrätsel** „Die doppelte Werkstatt“: wird angeboten, wenn Rätsel 1 mit **≥ 2 Min. Restzeit** (im Admin-Bereich einstellbar) gelöst wurde. Läuft nur in der verbleibenden Zeit (die Station wird nicht länger). Keine Hinweise. Gelöst = +50 🎁, nicht gelöst = 0. | M | Bei 1:59 Restzeit kein Bonusrätsel. Restzeit-Bonus bleibt unverändert. |
 
 ### 4.8 Station „Überraschungskarte“
@@ -160,9 +163,11 @@ Die Website begleitet eine 90-minütige, gamifizierte Weihnachtsretrospektive f�
 | FA-112 | **Admin-Ansicht:** Ranking ansehen, Durchlauf löschen/umbenennen, Einstellungen | M | Löschen nur mit Bestätigung |
 | FA-113 | **Export/Import** aller Daten als JSON | M | Export → Daten löschen → Import ergibt identisches Ranking. |
 | FA-114 | **Ranking als Bild** (PNG, 1920×1080) exportieren | S | – |
+| FA-114a | Ranking-Bild und Admin-Tabelle zeigen die **Teamgröße** (👥). | S | – |
 | FA-115 | Autosave nach jeder Aktion in `localStorage` | M | Nach Reload an beliebiger Stelle gehen keine Daten verloren. |
 | FA-116 | Einstellungen: Lautstärke, Schmelzdauer, Sprachausgabe an/aus | S | – |
 | FA-117 | *Follow-up „Nachweihnachts-Bonus“:* Pro Team nachträglich „Experiment umgesetzt“ markieren → Bonus (Standard 150 🎁), Ranking aktualisiert | K | – |
+| FA-118 | **Korrektur ±** pro Team im Admin-Bereich: Punkte mit Grund nachträglich ändern; Korrekturen werden angezeigt, zählen im Ranking, Bild und Urkunde und lassen sich wieder entfernen. | S | −60 mit Grund „Rätsel irrtümlich gewertet“ → Ranking sinkt um 60. |
 
 ### 4.13 Sound und Sprache
 

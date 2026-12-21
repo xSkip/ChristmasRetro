@@ -200,6 +200,15 @@ test('ranking over several teams, trial excluded, export/import (FA-110..114)', 
   // PNG export
   const [png] = await Promise.all([page.waitForEvent('download'), page.getByTestId('ranking-png').click()]);
   expect(png.suggestedFilename()).toMatch(/\.png$/);
+
+  // ± correction with reason (Team Comet 400 → 340)
+  const answers = ['-60', 'Rätsel irrtümlich gewertet'];
+  const onDialog = (d: import('@playwright/test').Dialog) => (d.type() === 'prompt' ? d.accept(answers.shift()) : d.accept());
+  page.on('dialog', onDialog);
+  await page.getByTestId('correct-b').click();
+  await expect(page.getByTestId('correction-b-0')).toContainText('60 · Rätsel irrtümlich gewertet');
+  await expect(page.getByTestId('admin-ranking').locator('tr', { hasText: 'Team Comet' })).toContainText('340');
+  page.off('dialog', onDialog);
 });
 
 test('certificate page renders for a finished run', async ({ context }) => {

@@ -6,8 +6,12 @@ export interface RankedEntry {
   rank: number;
 }
 
+export function correctionTotal(e: HistoryEntry): number {
+  return (e.corrections ?? []).reduce((s, c) => s + c.points, 0);
+}
+
 export function entryPoints(e: HistoryEntry, followUpBonus: number): number {
-  return e.total + (e.followUpDone ? followUpBonus : 0);
+  return e.total + (e.followUpDone ? followUpBonus : 0) + correctionTotal(e);
 }
 
 /** Standard competition ranking (1, 1, 3). Trial runs are excluded. */

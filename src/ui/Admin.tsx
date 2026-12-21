@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { rankEntries, totalAllTeams } from '../game/ranking';
+import { correctionTotal, rankEntries, totalAllTeams } from '../game/ranking';
 import type { Action } from '../game/state';
 import { exportJson, importJson } from '../game/storage';
 import type { AppState } from '../game/types';
@@ -43,6 +43,7 @@ export function Admin({ state, dispatch }: { state: AppState; dispatch: (a: Acti
             <tr>
               <th>Platz</th>
               <th>Team</th>
+              <th>👥</th>
               <th>Titel</th>
               <th>🎁</th>
               <th>Datum</th>
@@ -51,12 +52,26 @@ export function Admin({ state, dispatch }: { state: AppState; dispatch: (a: Acti
             </tr>
           </thead>
           <tbody>
-            {[...ranked.map((r) => ({ e: r.entry, rank: String(r.rank), pts: r.points })), ...trials.map((e) => ({ e, rank: 'Probe', pts: e.total }))].map(({ e, rank, pts }) => (
+            {[...ranked.map((r) => ({ e: r.entry, rank: String(r.rank), pts: r.points })), ...trials.map((e) => ({ e, rank: 'Probe', pts: e.total + correctionTotal(e) }))].map(({ e, rank, pts }) => (
               <tr key={e.id}>
                 <td>{rank}</td>
                 <td>{e.teamName}</td>
+                <td>{e.elves.length || '–'}</td>
                 <td>{e.title}</td>
-                <td>{pts}</td>
+                <td>
+                  {pts}
+                  {(e.corrections ?? []).map((c, i) => (
+                    <div class="correction" key={i} data-testid={`correction-${e.id}-${i}`}>
+                      <small>
+                        {c.points > 0 ? '+' : '−'}
+                        {Math.abs(c.points)} {c.reason && `· ${c.reason}`}
+                      </small>
+                      <button class="mini" title="Korrektur entfernen" onClick={() => confirm(`Korrektur ${c.points > 0 ? '+' : ''}${c.points} entfernen?`) && dispatch({ type: 'REMOVE_CORRECTION', id: e.id, index: i })}>
+                        ✖
+                      </button>
+                    </div>
+                  ))}
+                </td>
                 <td>{new Date(e.finishedAt).toLocaleDateString('de-AT')}</td>
                 <td>
                   <input type="checkbox" checked={e.followUpDone} onChange={() => dispatch({ type: 'TOGGLE_FOLLOWUP', id: e.id })} title="Experiment umgesetzt" />
@@ -72,6 +87,20 @@ export function Admin({ state, dispatch }: { state: AppState; dispatch: (a: Acti
                     }}
                   >
                     ✏️
+                  </button>
+                  <button
+                    title="Punkte korrigieren (±)"
+                    data-testid={`correct-${e.id}`}
+                    onClick={() => {
+                      const raw = prompt(`Korrektur für „${e.teamName}“ in 🎁 (z. B. -60 oder 20)`, '');
+                      if (raw === null) return;
+                      const points = Math.round(Number(raw.replace(',', '.').replace('−', '-').trim()));
+                      if (!Number.isFinite(points) || points === 0) return alert('Bitte eine Zahl ungleich 0 eingeben.');
+                      const reason = prompt('Grund der Korrektur', '') ?? '';
+                      dispatch({ type: 'ADD_CORRECTION', id: e.id, points, reason });
+                    }}
+                  >
+                    ±
                   </button>
                   <button onClick={() => dispatch({ type: 'TOGGLE_TRIAL', id: e.id })} title="Probelauf an/aus">
                     {e.isTrial ? '➕ zählen' : '🧪 Probe'}
@@ -142,6 +171,10 @@ export function Admin({ state, dispatch }: { state: AppState; dispatch: (a: Acti
         <label>
           Schmelzdauer Zeitbonus (Min.)
           <input type="number" min="0" max="10" step="0.5" value={s.meltMinutes} onInput={(e) => dispatch({ type: 'UPDATE_SETTINGS', patch: { meltMinutes: Number((e.target as HTMLInputElement).value) } })} data-testid="melt-minutes" />
+        </label>
+        <label>
+          Extra-Zeit pro Person über 4 (Sek., Reihum-Schritte)
+          <input type="number" min="0" max="120" step="5" value={s.extraSecondsPerPerson} onInput={(e) => dispatch({ type: 'UPDATE_SETTINGS', patch: { extraSecondsPerPerson: Number((e.target as HTMLInputElement).value) } })} data-testid="extra-seconds" />
         </label>
         <label>
           Bonusrätsel ab Restzeit (Min.)

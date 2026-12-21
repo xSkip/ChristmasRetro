@@ -87,10 +87,11 @@ export const STATIONS: Station[] = [
         id: 'inventory',
         title: 'Werkstatt-Inventur',
         minutes: 4,
+        scalesWithTeam: true,
         prompt: '🎁 Fertige Geschenke: Was haben wir geliefert?\n🧸 Unfertige Spielsachen: Was ist liegen geblieben – und woran hing es?\nRuft rein, die Moderation schreibt mit.',
       },
       { id: 'write', title: 'Stilles Schreiben', minutes: 3, prompt: '🔥 Überlastete Elfen: Wo hattest du zu viel parallel oder Stress?\nJede Person schreibt mindestens einen Zettel.' },
-      { id: 'cluster', title: 'Vorstellen & Clustern', minutes: 4, prompt: 'Kurz vorstellen und zu den Geschenken und Spielsachen an die Wand hängen' },
+      { id: 'cluster', title: 'Vorstellen & Clustern', minutes: 4, scalesWithTeam: true, prompt: 'Kurz vorstellen und zu den Geschenken und Spielsachen an die Wand hängen' },
       { id: 'bottleneck', title: 'Größter Engpass', minutes: 2, prompt: 'Was ist unser größter Engpass? Ein Satz: Wo bleibt die Arbeit liegen?' },
     ],
     keystones: [
@@ -123,7 +124,7 @@ export const STATIONS: Station[] = [
     ],
     steps: [
       { id: 'reflect', title: 'Stille Reflexion', minutes: 3, prompt: '❤️ Wann haben wir richtig gut zusammengearbeitet?\n🌩️ Wann haben wir uns gegenseitig unnötig das Leben schwer gemacht?' },
-      { id: 'share', title: 'Austausch', minutes: 4, prompt: 'Reihum: Jede Person stellt alle ihre Zettel vor – ein Satz pro Zettel – und hängt sie auf.\nÄhnliches einfach dazuhängen: „Bei mir auch …“' },
+      { id: 'share', title: 'Austausch', minutes: 4, scalesWithTeam: true, prompt: 'Reihum: Jede Person stellt alle ihre Zettel vor – ein Satz pro Zettel – und hängt sie auf.\nÄhnliches einfach dazuhängen: „Bei mir auch …“' },
       { id: 'sentence', title: 'Gemeinsamer Satz', minutes: 2, prompt: 'Unsere Zusammenarbeit wäre noch besser, wenn wir öfter ___ und seltener ___ würden.' },
     ],
     keystones: [
@@ -155,7 +156,7 @@ export const STATIONS: Station[] = [
     steps: [
       { id: 'look', title: 'Rückblick', minutes: 2, prompt: 'Schaut auf die bisherigen Ergebnisse. Was soll sich ändern? Welche Wünsche habt ihr an Santa?' },
       { id: 'wishes', title: 'Wünsche schreiben', minutes: 4, prompt: '„Ich wünsche mir, dass wir …“ – 1 bis 3 Wünsche pro Person' },
-      { id: 'cluster', title: 'Vorlesen & Clustern', minutes: 3, prompt: 'Vorlesen, Doppelte zusammenlegen' },
+      { id: 'cluster', title: 'Vorlesen & Clustern', minutes: 3, scalesWithTeam: true, prompt: 'Vorlesen, Doppelte zusammenlegen' },
       { id: 'vote', title: 'Schlitten beladen', minutes: 2, prompt: 'Dot-Voting: 3 Punkte pro Person. Die Top 3 kommen auf den Schlitten!' },
     ],
     keystones: [

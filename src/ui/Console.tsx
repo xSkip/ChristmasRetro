@@ -112,7 +112,7 @@ function useTimerSounds(run: RunState | null, state: AppState, now: number) {
     const step = st.steps[run.stepIndex];
     if (!step || !run.stepClock.running) return;
     const key = `${run.id}-${st.id}-${step.id}-${run.stepClock.accMs === 0 ? run.stepClock.startedAt : 'x'}`;
-    const rem = stepRemaining(run, st, now);
+    const rem = stepRemaining(run, st, state.settings, now);
     const fire = (suffix: string, s: Sfx) => {
       if (fired.current.has(key + suffix)) return;
       fired.current.add(key + suffix);
@@ -130,7 +130,7 @@ function MissionTime({ state, run, now }: { state: AppState; run: RunState; now:
   const clock = run.stationClocks[st.id];
   const tb = st.keystones.find((k) => k.kind === 'timebox');
   if (!tb) return <small>Station: {formatMs(clock ? elapsed(clock, now) : 0)}</small>;
-  const left = timeboxRemainingMs(run, st, now);
+  const left = timeboxRemainingMs(run, st, state.settings, now);
   const bonus = timeboxBonus(run, st, state.settings, now);
   return left > 0 ? (
     <span class="mission-time" data-testid="mission-time">
@@ -264,7 +264,7 @@ function RunConsole({ state, run, dispatch, now, voice }: { state: AppState; run
           </button>
           {run.phase === 'work' && (
             <div class="c-timer">
-              <span class="t">{formatMs(stepRemaining(run, st, now))}</span>
+              <span class="t">{formatMs(stepRemaining(run, st, state.settings, now))}</span>
               <button onClick={() => dispatch({ type: 'TOGGLE_TIMER' })} data-testid="toggle-timer">
                 {running ? '⏸ Pause' : '▶ Start'}
               </button>
@@ -406,10 +406,10 @@ function StationControls({ state, run, dispatch }: { state: AppState; run: RunSt
         <button onClick={() => dispatch({ type: 'BUY_HINT' })} disabled={!open || r.hintsBought >= MAX_HINTS || run.phase !== 'work'} data-testid="buy-hint">
           💡 Hinweis kaufen ({r.hintsBought}/{MAX_HINTS})
         </button>
-        <button class="primary" onClick={() => dispatch({ type: 'RIDDLE_SOLVED' })} disabled={!open || run.phase !== 'work'} data-testid="riddle-solved">
+        <button class="primary" onClick={() => dispatch({ type: 'RIDDLE_SOLVED' })} disabled={!open || (run.phase !== 'work' && run.phase !== 'check')} data-testid="riddle-solved">
           🎉 Gelöst!
         </button>
-        <button onClick={() => confirm('Rätsel auflösen, ohne dass es gelöst wurde?') && dispatch({ type: 'RIDDLE_REVEAL' })} disabled={!open || run.phase !== 'work'} data-testid="riddle-reveal">
+        <button onClick={() => confirm('Rätsel auflösen, ohne dass es gelöst wurde?') && dispatch({ type: 'RIDDLE_REVEAL' })} disabled={!open || (run.phase !== 'work' && run.phase !== 'check')} data-testid="riddle-reveal">
           Auflösen (nicht gelöst)
         </button>
         {r.solved && (

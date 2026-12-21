@@ -314,3 +314,5 @@ h2 { font-size: 48px; }
   *, *::before, *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.01s !important; }
   .confetti { display: none; }
 }
+.admin-table .correction { display: flex; align-items: center; gap: 4px; opacity: 0.85; }
+.admin-table .mini { padding: 0 6px; font-size: 12px; line-height: 1.6; }

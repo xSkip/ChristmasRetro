@@ -10,6 +10,7 @@ export const DEFAULT_SETTINGS: Settings = {
   meltMinutes: 2,
   bonusRiddleThresholdMinutes: 2,
   followUpBonus: 150,
+  extraSecondsPerPerson: 30,
 };
 
 export const UNDO_LIMIT = 50;
@@ -48,6 +49,8 @@ export type Action =
   | { type: 'RENAME_ENTRY'; id: string; teamName: string }
   | { type: 'TOGGLE_TRIAL'; id: string }
   | { type: 'TOGGLE_FOLLOWUP'; id: string }
+  | { type: 'ADD_CORRECTION'; id: string; points: number; reason: string }
+  | { type: 'REMOVE_CORRECTION'; id: string; index: number }
   | { type: 'REPLACE_STATE'; state: AppState };
 
 export function newRun(id: string, teamName: string, elves: string[], isTrial: boolean, now: number): RunState {
@@ -107,15 +110,41 @@ function pauseAll(run: RunState, now: number): RunState {
   return { ...run, stationClocks: clocks, stepClock: pause(run.stepClock, now) };
 }
 
+const stepKey = (stationId: string, stepId: string) => `${stationId}:${stepId}`;
+
+/** Remembers the (paused) clock of the current work step, so returning to it resumes instead of restarting. */
+function stashStep(run: RunState, now: number): RunState {
+  if (run.phase !== 'work' || run.startedAt === null) return run;
+  const st = currentStation(run);
+  const step = st.steps[run.stepIndex];
+  if (!step) return run;
+  return { ...run, stepClocks: { ...(run.stepClocks ?? {}), [stepKey(st.id, step.id)]: pause(run.stepClock, now) } };
+}
+
+/** Elapsed time of a step: live if it is the current work step, otherwise the remembered clock. */
+export function stepElapsedMs(run: RunState, stationId: string, stepId: string, now: number): number {
+  const st = currentStation(run);
+  if (run.phase === 'work' && st.id === stationId && st.steps[run.stepIndex]?.id === stepId) return elapsed(run.stepClock, now);
+  const c = run.stepClocks?.[stepKey(stationId, stepId)];
+  return c ? elapsed(c, now) : 0;
+}
+
+/** Remaining riddle question time (never negative). */
+export function questionRemainingMs(run: RunState, now: number): number {
+  return Math.max(0, questionStepMs() - stepElapsedMs(run, 'riddle', 'questions', now));
+}
+
 function enterWorkStep(run: RunState, stepIndex: number, now: number, autoStart: boolean): RunState {
   const sc = stationClock(run);
   const running = autoStart || sc.running;
-  const next = { ...run, phase: 'work' as Phase, stepIndex, stepClock: running ? start(newClock(), now) : newClock() };
+  const step = currentStation(run).steps[stepIndex];
+  const stored = (step && run.stepClocks?.[stepKey(currentStation(run).id, step.id)]) || newClock();
+  const next = { ...run, phase: 'work' as Phase, stepIndex, stepClock: running ? start(stored, now) : pause(stored, now) };
   return withStationClock(next, running ? start(sc, now) : sc);
 }
 
 function enterStation(run: RunState, index: number, now: number): RunState {
-  let r = pauseAll(run, now);
+  let r = pauseAll(stashStep(run, now), now);
   r = { ...r, stationIndex: index, stepIndex: 0, stepClock: newClock() };
   const st = STATIONS[index];
   r = { ...r, stationEnteredAt: { ...r.stationEnteredAt, [st.id]: r.stationEnteredAt[st.id] ?? now } };
@@ -138,6 +167,7 @@ function markCompleted(run: RunState): RunState {
 
 function next(run: RunState, settings: Settings, now: number): RunState {
   if (run.startedAt === null) return start_(run, now);
+  run = stashStep(run, now);
   const st = currentStation(run);
   const phases = phasesOf(run);
   if (run.phase === 'work' && run.stepIndex < st.steps.length - 1) {
@@ -156,6 +186,7 @@ function next(run: RunState, settings: Settings, now: number): RunState {
 
 function prev(run: RunState, now: number): RunState {
   if (run.startedAt === null) return run;
+  run = stashStep(run, now);
   const st = currentStation(run);
   const phases = phasesOf(run);
   if (run.phase === 'work' && run.stepIndex > 0) {
@@ -202,6 +233,7 @@ export function toHistoryEntry(run: RunState, settings: Settings, now: number, p
     finishedAt: run.finishedAt ?? now,
     isTrial: previous?.isTrial ?? run.isTrial,
     followUpDone: previous?.followUpDone ?? false,
+    ...(previous?.corrections?.length ? { corrections: previous.corrections } : {}),
   };
 }
 
@@ -263,11 +295,7 @@ function reduceRun(run: RunState, action: Action, settings: Settings, now: numbe
       return { ...run, riddle: { ...run.riddle, hintsBought: run.riddle.hintsBought + 1 } };
     case 'RIDDLE_SOLVED': {
       if (run.riddle.solved || run.riddle.revealed) return run;
-      const st = currentStation(run);
-      const qIndex = st.steps.findIndex((s) => s.id === 'questions');
-      const used = st.id === 'riddle' && run.stepIndex === qIndex ? elapsed(run.stepClock, now) : 0;
-      const remaining = Math.max(0, questionStepMs() - used);
-      return { ...run, riddle: { ...run.riddle, solved: true, remainingAtSolveMs: remaining } };
+      return { ...run, riddle: { ...run.riddle, solved: true, remainingAtSolveMs: questionRemainingMs(run, now) } };
     }
     case 'RIDDLE_REVEAL':
       if (run.riddle.solved) return run;
@@ -314,7 +342,7 @@ export function bonusRiddleAvailable(run: RunState, settings: Settings): boolean
   );
 }
 
-const NO_UNDO = new Set<Action['type']>(['UNDO', 'NEW_RUN', 'ABORT_RUN', 'UPDATE_SETTINGS', 'DELETE_ENTRY', 'RENAME_ENTRY', 'TOGGLE_TRIAL', 'TOGGLE_FOLLOWUP', 'REPLACE_STATE']);
+const NO_UNDO = new Set<Action['type']>(['UNDO', 'NEW_RUN', 'ABORT_RUN', 'UPDATE_SETTINGS', 'DELETE_ENTRY', 'RENAME_ENTRY', 'TOGGLE_TRIAL', 'TOGGLE_FOLLOWUP', 'ADD_CORRECTION', 'REMOVE_CORRECTION', 'REPLACE_STATE']);
 
 export function reducer(state: AppState, action: Action, now: number): AppState {
   switch (action.type) {
@@ -345,6 +373,16 @@ export function reducer(state: AppState, action: Action, now: number): AppState 
       };
     case 'TOGGLE_FOLLOWUP':
       return { ...state, history: state.history.map((h) => (h.id === action.id ? { ...h, followUpDone: !h.followUpDone } : h)) };
+    case 'ADD_CORRECTION': {
+      if (!Number.isFinite(action.points) || action.points === 0) return state;
+      const c = { points: Math.round(action.points), reason: action.reason.trim(), at: now };
+      return { ...state, history: state.history.map((h) => (h.id === action.id ? { ...h, corrections: [...(h.corrections ?? []), c] } : h)) };
+    }
+    case 'REMOVE_CORRECTION':
+      return {
+        ...state,
+        history: state.history.map((h) => (h.id === action.id ? { ...h, corrections: (h.corrections ?? []).filter((_, i) => i !== action.index) } : h)),
+      };
     case 'REPLACE_STATE':
       return action.state;
   }

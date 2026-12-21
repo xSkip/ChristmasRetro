@@ -6,23 +6,28 @@ import {
   badges,
   MINUTE,
   powerUpActive,
-  questionStepMs,
   rescueMeter,
   scoreRun,
   teamTitle,
   timeboxBonus,
+  stepMs,
   timeboxProgress,
   type StationScore,
 } from '../game/scoring';
-import { bonusRiddleAvailable } from '../game/state';
-import type { AppState, RunState, Station } from '../game/types';
+import { bonusRiddleAvailable, questionRemainingMs } from '../game/state';
+import type { AppState, RunState, Settings, Station, Step } from '../game/types';
 import { Confetti, Countdown, Gifts, Img, NorthPoleMap, RescueMeter, Snowman, Stage } from './common';
 
 export const RANKING_STEP_MS = 1600;
 
-export function stepRemaining(run: RunState, station: Station, now: number): number {
+export function stepRemaining(run: RunState, station: Station, settings: Settings, now: number): number {
   const step = station.steps[run.stepIndex];
-  return (step?.minutes ?? 0) * MINUTE - elapsed(run.stepClock, now);
+  return (step ? stepMs(step, run.elves.length, settings) : 0) - elapsed(run.stepClock, now);
+}
+
+/** Step length in minutes for display, e.g. "4,5". */
+export function stepMinutesLabel(step: Step, run: RunState, settings: Settings): string {
+  return String(Math.round((stepMs(step, run.elves.length, settings) / MINUTE) * 10) / 10).replace('.', ',');
 }
 
 export function BeamerView({ state, now }: { state: AppState; now: number }) {
@@ -122,12 +127,12 @@ function Briefing({ station }: { station: Station }) {
   );
 }
 
-function StepList({ station, run }: { station: Station; run: RunState }) {
+function StepList({ station, run, settings }: { station: Station; run: RunState; settings: Settings }) {
   return (
     <ol class="steps">
       {station.steps.map((s, i) => (
         <li key={s.id} class={i < run.stepIndex ? 'done' : i === run.stepIndex ? 'current' : ''}>
-          {s.title} <small>{String(s.minutes).replace('.', ',')} Min.</small>
+          {s.title} <small>{stepMinutesLabel(s, run, settings)} Min.</small>
         </li>
       ))}
     </ol>
@@ -136,18 +141,18 @@ function StepList({ station, run }: { station: Station; run: RunState }) {
 
 function Work({ state, run, station, now }: { state: AppState; run: RunState; station: Station; now: number }) {
   const step = station.steps[run.stepIndex];
-  const remaining = stepRemaining(run, station, now);
+  const remaining = stepRemaining(run, station, state.settings, now);
   const tb = station.keystones.find((k) => k.kind === 'timebox');
   const side = (
     <aside class="work-side">
-      <StepList station={station} run={run} />
-      {tb && <Snowman value={timeboxBonus(run, station, state.settings, now)} max={tb.points} sun={timeboxProgress(run, station, now)} />}
+      <StepList station={station} run={run} settings={state.settings} />
+      {tb && <Snowman value={timeboxBonus(run, station, state.settings, now)} max={tb.points} sun={timeboxProgress(run, station, state.settings, now)} />}
       {station.multiplierWithPowerUp && powerUpActive(run) && <div class="powerup-badge">⚡ Power-up aktiv ×1,5</div>}
     </aside>
   );
   let body;
   if (station.kind === 'intro') body = <IntroWork run={run} station={station} />;
-  else if (station.kind === 'riddle') body = <RiddleWork state={state} run={run} remaining={remaining} />;
+  else if (station.kind === 'riddle') body = <RiddleWork state={state} run={run} remaining={remaining} now={now} />;
   else if (station.kind === 'surprise') body = <SurpriseWork run={run} />;
   else if (station.kind === 'santa') body = <SantaWork run={run} stepId={step.id} />;
   else
@@ -226,10 +231,10 @@ function IntroWork({ run, station }: { run: RunState; station: Station }) {
   );
 }
 
-function RiddleWork({ state, run, remaining }: { state: AppState; run: RunState; remaining: number }) {
+function RiddleWork({ state, run, remaining, now }: { state: AppState; run: RunState; remaining: number; now: number }) {
   const r = run.riddle;
   const qStep = STATIONS.find((s) => s.id === 'riddle')!.steps[run.stepIndex]?.id === 'questions';
-  const qRemaining = qStep ? remaining : questionStepMs();
+  const qRemaining = qStep ? remaining : questionRemainingMs(run, now);
   return (
     <div class={`riddle ${r.bonusActive ? 'with-bonus' : ''}`} data-testid="riddle">
       <div class={`panel riddle-card ${r.hintsBought > 0 && (r.solved || r.revealed) ? 'dense' : ''}`}>
