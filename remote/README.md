@@ -16,3 +16,5 @@ Alle auf einmal: [conceptboard-sticker.zip](conceptboard-sticker.zip)
 | 09-problem.png | M5 Problem |
 | 10-ziel.png | M5 Ziel |
 | 11-experiment.png | M5 Experiment |
+| 12-spider-elf.png | Zum Spaß: der Spider-Elf (Idee aus dem Team) |
+| 12-spider-elf-variante.png | Spider-Elf, ruhigere Variante |
