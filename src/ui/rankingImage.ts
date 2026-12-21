@@ -35,8 +35,13 @@ export function renderRankingCanvas(state: AppState): HTMLCanvasElement {
     g.fillText(`${r.rank}.`, 290, y + rowH * 0.62);
     g.fillText(r.entry.teamName, 400, y + rowH * 0.62);
     g.font = `${Math.round(rowH * 0.32)}px ${FONT}`;
+    const size = r.entry.elves.length;
+    if (size > 0) {
+      g.fillStyle = '#cdbf9b';
+      g.fillText(`👥 ${size}`, 960, y + rowH * 0.6);
+    }
     g.fillStyle = '#e8c872';
-    g.fillText(r.entry.title, 1000, y + rowH * 0.6);
+    g.fillText(r.entry.title, 1060, y + rowH * 0.6);
     g.textAlign = 'right';
     g.fillStyle = '#f6e7c1';
     g.font = `bold ${Math.round(rowH * 0.5)}px ${FONT}`;
@@ -45,7 +50,7 @@ export function renderRankingCanvas(state: AppState): HTMLCanvasElement {
   g.textAlign = 'center';
   g.font = `28px ${FONT}`;
   g.fillStyle = '#cdbf9b';
-  g.fillText(`Stand ${new Date().toLocaleDateString('de-AT')} · Merry Christmas! 🎄`, 960, 1050);
+  g.fillText(`Stand ${new Date().toLocaleDateString('de-AT')} · 👥 = Personen im Team · Merry Christmas! 🎄`, 960, 1050);
   return c;
 }
 
