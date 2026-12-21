@@ -18,3 +18,5 @@ Alle auf einmal: [conceptboard-sticker.zip](conceptboard-sticker.zip)
 | 11-experiment.png | M5 Experiment |
 | 12-spider-elf.png | Zum Spaß: der Spider-Elf (Idee aus dem Team) |
 | 12-spider-elf-variante.png | Spider-Elf, ruhigere Variante |
+| 13-spider-elf-held.png | Spider-Elf als Held: kopfüber, Netz-Geste, Lichterketten-Netz |
+| 13-spider-elf-held-geschenke.png | Spider-Elf in Heldenpose auf dem Geschenkestapel |
